@@ -20,7 +20,9 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
+
         ==> For authentication 
+
         <servlet>
     	    <servlet-name>i</servlet-name>
 	    <servlet-class>org.simplity.http.DefaultLogin</servlet-class>
@@ -39,6 +41,7 @@
         </servlet-mapping>
 
         ==> For file upload/download
+
         <servlet>
 	    <servlet-name>f</servlet-name>
 	    <servlet-class>org.simplity.http.Stream</servlet-class>
@@ -47,6 +50,7 @@
 	    <servlet-name>f</servlet-name>
 	    <url-pattern>*._f</url-pattern>
         </servlet-mapping>
+
 * Configure pom.xml as follows to access the kernel in application.
 <dependency>
       <groupId>org.simplity</groupId>
