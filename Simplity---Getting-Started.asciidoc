@@ -20,7 +20,8 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
-        * For authentication 
+            * For authentication 
+
         <servlet>
     	    <servlet-name>i</servlet-name>
 	    <servlet-class>org.simplity.http.DefaultLogin</servlet-class>
@@ -38,7 +39,7 @@
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
 
-         * For file upload/download
+             * For file upload/download
 
         <servlet>
 	    <servlet-name>f</servlet-name>
