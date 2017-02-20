@@ -38,9 +38,8 @@
 	    <servlet-name>o</servlet-name>
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
-
 ____
-         .=> For file upload/download
+         => For file upload/download
 ____
         <servlet>
 	    <servlet-name>f</servlet-name>
