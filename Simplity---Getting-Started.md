@@ -5,6 +5,22 @@
     * Create a new "Maven Project" in eclipse. 
     * Configure web.xml to have the following entry.
 
+        <servlet>
+            <servlet-name>SimplityStartup</servlet-name>
+            <servlet-class>org.simplity.http.Startup</servlet-class>
+            <load-on-startup>1</load-on-startup>
+        </servlet>
+        <servlet>
+             <servlet-name>s</servlet-name>
+             <servlet-class>org.simplity.http.Serve</servlet-class>
+        </servlet>
+        <servlet-mapping>
+             <servlet-name>s</servlet-name>
+             <url-pattern>*._s</url-pattern>
+         </servlet-mapping>
+
+
+
  
         <servlet>
             <servlet-name>SimplityStartup</servlet-name>
