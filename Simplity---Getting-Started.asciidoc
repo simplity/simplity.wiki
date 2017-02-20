@@ -2,8 +2,8 @@
 
 1. Install the simplity kernel: Clone the repo https://github.com/simplity/simplity and then run mvn install within the cloned git folder to install the simplity kernel in your local repo. 
 2. Creating Project
-    * Create a new "Maven Project" in eclipse. 
-    * Configure web.xml to have the following entry.
+* Create a new "Maven Project" in eclipse. 
+* Configure web.xml to have the following entry.
 
         <servlet>
             <servlet-name>SimplityStartup</servlet-name>
@@ -50,7 +50,7 @@
 	    <url-pattern>*._f</url-pattern>
         </servlet-mapping>
 
-    * Configure pom.xml as follows to access the kernel in application.
+* Configure pom.xml as follows to access the kernel in application.
 
        <dependency>
           <groupId>org.simplity</groupId>
@@ -60,12 +60,12 @@
 
     NOTE: Version no. should be the version of kernel in your local repo
 
-    * Please make sure that folder structure under WEB-INF should be as follows.
-    * comp folder is where we will be adding components of our applications. 
-    * Copy simplity folder under webapp folder. This has just one .js file that we are going to use on the client.
+* Please make sure that folder structure under WEB-INF should be as follows.
+* comp folder is where we will be adding components of our applications. 
+* Copy simplity folder under webapp folder. This has just one .js file that we are going to use on the client.
 
 3. Application Configuration
-    * Configure application.xml under WEB-INF as follows.
+* Configure application.xml under WEB-INF as follows.
 
           <?xml version="1.0" encoding="UTF-8"?>
           <application 
@@ -78,7 +78,7 @@
     NOTE: applicationId should be a unique name for the application.
 
 4. Creating the client.
-   * Create helloWorld.html with the following content
+* Create helloWorld.html with the following content
 
          <!DOCTYPE html>
          <html>
@@ -128,25 +128,25 @@ Now run the application and observe the output in browser console.
 
 **DB Related Transactions:**
 
-    * DB Configuration
-        ** Configure DB details in application.xml as follows
-        ** Connection string details
+* DB Configuration
+    * Configure DB details in application.xml as follows
+    * Connection string details
 
         dbVendor="h2"
         dbDriverClassName="org.h2.Driver"
         connectionString="jdbc:h2:file:/db/classicmodels;user=sa;" 
         logSqls="true"
       
-       Or
+     Or
 
-        ** JNDI details
+    * JNDI details
 
         dbVendor="h2"
         dataSourceName="java:comp/env/jdbc/nomination"
         logSqls="true"
 
-    * Creating Record to store DB data
-        ** Create a record named Employees.xml under comp/rec with the following content.
+* Creating Record to store DB data
+    * Create a record named Employees.xml under comp/rec with the following content.
 
         <?xml version="1.0" encoding="UTF-8"?>
         <record xmlns="http://www.simplity.org/schema" 
@@ -164,7 +164,7 @@ Now run the application and observe the output in browser console.
       
 NOTE:  Ensure that tableName and the column/field names in record are present in the DB.
 
-    * Creating service to get DB data
+* Creating service to get DB data
 
         <?xml version="1.0" encoding="UTF-8"?>
         <service name="helloWorld" 
@@ -184,21 +184,22 @@ NOTE:  Ensure that tableName and the column/field names in record are present in
 NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
 
 **Utilities:**
-    * XML Template proposals
-        ** Copy schema folder of Simplity to WEB-INF folder.
-        ** Schema has the grammar that will guide us in creating the components.
-        ** Add the two .xsd files as reference using
+
+* XML Template proposals
+    * Copy schema folder of Simplity to WEB-INF folder.
+    * Schema has the grammar that will guide us in creating the components.
+    * Add the two .xsd files as reference using
 
         windows -> preference -> xml -> xml-catalog -> user specified entries
 
 **Creating Simplity application using archetype:**
-    * Install the simplity archetype-partial at https://github.com/simplity/simplity in your local repo.
-    * Create a sample maven web application in eclipse.
-    * Right click on your application --> run as --> maven build 
-    * In Goals provide the archetype info as below
+
+* Install the simplity archetype-partial at https://github.com/simplity/simplity in your local repo.
+* Create a sample maven web application in eclipse.
+* Right click on your application --> run as --> maven build 
+* In Goals provide the archetype info as below
 
         archetype:generate -DinteractiveMode=false -DarchetypeCatalog=local -DarchetypeGroupId=<groupid of archetype in          your local repo> -DarchetypeArtifactId=<artifactId of archetype in your local repo> -DarchetypeVersion=<version of archetype in your local repo> -DgroupId=<groupId of your project> -DartifactId=<artifactId of your project> -Dpackage=<package name you want to create in your project>
 
-
-    * Apply and run the configuration to generate the simplity folder structure in your application from archetype.
+* Apply and run the configuration to generate the simplity folder structure in your application from archetype.
 
