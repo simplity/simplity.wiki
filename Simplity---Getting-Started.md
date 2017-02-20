@@ -5,7 +5,7 @@
     * Create a new "Maven Project" in eclipse. 
     * Configure web.xml to have the following entry.
 
-`asdasd`
+
 
 
         `<servlet>
