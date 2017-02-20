@@ -19,34 +19,34 @@
              <url-pattern>*._s</url-pattern>
          </servlet-mapping>
 
-* Other servlet-mappings are
-    ==> For authentication 
-    <servlet>
-    	<servlet-name>i</servlet-name>
-	<servlet-class>org.simplity.http.DefaultLogin</servlet-class>
-    </servlet>
-    <servlet>
-	<servlet-name>o</servlet-name>
-	<servlet-class>org.simplity.http.DefaultLogout</servlet-class>
-    </servlet>
-    <servlet-mapping>
-	<servlet-name>i</servlet-name>
-	<url-pattern>*._i</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-	<servlet-name>o</servlet-name>
-	<url-pattern>*._o</url-pattern>
-    </servlet-mapping>
+    * Other servlet-mappings are
+        ==> For authentication 
+        <servlet>
+    	    <servlet-name>i</servlet-name>
+	    <servlet-class>org.simplity.http.DefaultLogin</servlet-class>
+        </servlet>
+        <servlet>
+	    <servlet-name>o</servlet-name>
+	    <servlet-class>org.simplity.http.DefaultLogout</servlet-class>
+        </servlet>
+        <servlet-mapping>
+	    <servlet-name>i</servlet-name>
+	    <url-pattern>*._i</url-pattern>
+        </servlet-mapping>
+        <servlet-mapping>
+	    <servlet-name>o</servlet-name>
+	    <url-pattern>*._o</url-pattern>
+        </servlet-mapping>
 
-==> For file upload/download
-<servlet>
-	<servlet-name>f</servlet-name>
-	<servlet-class>org.simplity.http.Stream</servlet-class>
-</servlet>	
-<servlet-mapping>
-	<servlet-name>f</servlet-name>
-	<url-pattern>*._f</url-pattern>
-</servlet-mapping>
+        ==> For file upload/download
+        <servlet>
+	    <servlet-name>f</servlet-name>
+	    <servlet-class>org.simplity.http.Stream</servlet-class>
+        </servlet>	
+        <servlet-mapping>
+	    <servlet-name>f</servlet-name>
+	    <url-pattern>*._f</url-pattern>
+        </servlet-mapping>
 * Configure pom.xml as follows to access the kernel in application.
 <dependency>
       <groupId>org.simplity</groupId>
