@@ -5,9 +5,9 @@ Clone the repo https://github.com/simplity/simplity and then run mvn install wit
 Step 2 – Creating Project
 * Create a new "Maven Project" in eclipse. 
 * Configure web.xml to have the following entry.
-` <servlet>`
-`    <servlet-name>SimplityStartup</servlet-name>`
-`    <servlet-class>org.simplity.http.Startup</servlet-class>`
+    ` <servlet>`
+    `    <servlet-name>SimplityStartup</servlet-name>`
+    `    <servlet-class>org.simplity.http.Startup</servlet-class>`
     <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet>
