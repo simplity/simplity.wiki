@@ -31,12 +31,15 @@ Note that the designated loginService is invoked with this userId whiel trying a
 |attachmentAssistant|no|Simplity provides plugin for saving and retrieving attachments (files) as an alternative to saving them as part of an rdbms row. Corporates may have central infrastructure, in which case you write your class that implements AttachmentAssistant interface. Leave this null if you can get away with the default plugin available (that requires setting attachmentsFolderPath attribute.
 |attachmentsFolderPath|no|A simple approach to save attachments is to use a folder for the same. We provide a ready plugin in case this approach is suitable for you. Just specify a folder that is accessible to web tier as well as app tier, and Simplity manages the rest. 
 |=======
-##Deploying the Application##
+
+**Deploying the Application**
+
 Simplity based application can be hosted in a variety of ways, because the application by itself assumes no infrastructure except a JVM. Service request can be routed through Agents. HttpAgent is one such agent. It is designed to be called from a servlet.  We provide a sample servlet called Serve that assumes that security is handled by other means. Similarly we provide DefaultLogin and defaultLogout  servlets.
 These servlets need to be configured in web.xml. If Simplity client is used, Serve should be mapped to *._s, DefaultLogin to *._i and defaultLogout to *._o. In case you use attachments, Stream needs to be mapped to *._s we use these extensions to provide maximum flexibility in deploying the application with different folder structures.
 Refer to web.xml file in the tutorial for an example. 
 
-##Message##
+**Message**
+
 Messages help us send non-data response to client in a structured and manageable way.  Messages can have placeholders for run-time values. Messages can be translated to the desired language before responding back to client.
 Messages are organized in one or more files under msg/ folder. Attributes of messages are:
 |=======
@@ -47,7 +50,8 @@ Messages are organized in one or more files under msg/ folder. Attributes of mes
 |=======
 
 
-##Data Type##
+**Data Type**
+
 A data type component defines the restrictions on the values a field can have. Its primary purpose is to validate values that are received from the client.  Data types are organized into one or more files inside /dt/ folder. Data type names are to be unique across all files for a project. Simplity internally uses some data types that are defined in kernel.xml. All the names start with _ to avoid clash with project specific data types. Though it is alright to use these data types, we recommend that you define all the data types that you use in your project.
 Data types may also be used to automate validations on the client side. There are utilities to generate scripts for data types that can be triggered to validate data before making a service request.
 Common attributes for all data types
@@ -61,7 +65,8 @@ Common attributes for all data types
 |description|no|documents this data type. Also, this is used as message in case messageName is not specified
 |=======
 
-##Text data type##
+**Text data type**
+
 |=======
 |Attribute name|Required?|Description
 |minLength|no|minimum number of characters
@@ -69,153 +74,89 @@ Common attributes for all data types
 |regex|no|pattern as per java syntax
 |=======
 
-##Numeric data type##
+**Numeric data type**
 |=======
 |Attribute name|Required?|Description
 |minValue|no|minimum integer value, ignoring fractions
 |maxValue|no|maximum integral value ignoring fractions
 |nbrFractionDigits|no|0 means this is integral. Number of decimal places to maintain. For example if you want to have amount with cents/paisa like 12.34, you would set this to 2.
+|=======
 
-Date data type
-Attribute name
-Required?
-Description
-maxDaysIntoPast
-no
-What is the lower limit on the date. This is relative to current date (today). For example if the delivery must be at least 10 days into the future, then you set this to -10. If the product has to be at least 10 days old, then you set this to 10.
-maxDaysIntoFuture
-no
-What would be upper limit on the date relative to today.
-hasTime
-no
-Date fields are confusing at times because of the way computing world treats them. For business purpose, date has no time-zone complication. This is different from an instance of time, say time-of-arrival that requires the time-zone. Computing world uses the same format to store both, and hence confusion at times.
+**Date data type**
+|=======
+|Attribute name|Required?|Description
+|maxDaysIntoPast|no|What is the lower limit on the date. This is relative to current date (today). For example if the delivery must be at least 10 days into the future, then you set this to -10. If the product has to be at least 10 days old, then you set this to 10.
+|maxDaysIntoFuture|no|What would be upper limit on the date relative to today.
+|hasTime|no|Date fields are confusing at times because of the way computing world treats them. For business purpose, date has no time-zone complication. This is different from an instance of time, say time-of-arrival that requires the time-zone. Computing world uses the same format to store both, and hence confusion at times.
 if hasTime is set to true, then this data is considered to be an instance of time, else it is considered to be a date (a day in the calendar)
-Boolean data type
+|=======
+
+**Boolean data type**
+
 Client may use 0 for false and 1 for true.
 
-
-
-SQL 
+**SQL **
 SQL is the language that is used to direct the rdbms to retrieve data, manipulate data, or change database structure itself. This component allows you to design a dynamic sql to be executed at run time, based on run-time values. This component is to be used in a service using ReadWithSql Action or ExecuteSql Action.
-Attribute name
-Required?
-Description
-name
-yes
-Unique within a module. 
-moduleName
-no
-Should match the folder structure under which this component is saved. If a.b.c is the published name of this sql then module name is a.b, sql name is c, and the component is saved as /a/b/c.xml  under the root folder meant for sqls (/sql/).
-sqlType
-yes
-singleSelect : Data extraction sql. At most one row is returned by design. (like primary-key based read)
+|=======
+|Attribute name|Required?|Description
+|name|yes|Unique within a module. 
+|moduleName|no|Should match the folder structure under which this component is saved. If a.b.c is the published name of this sql then module name is a.b, sql name is c, and the component is saved as /a/b/c.xml  under the root folder meant for sqls (/sql/).
+|sqlType|yes|
+* singleSelect : Data extraction sql. At most one row is returned by design. (like primary-key based read)
+* mutliselect : Data extraction sql. More than one row may be returned. (like filter)
+* update: data manipulation  sql. Number of Rows affected is returned.
+|preparedStatement|yes|sql formatted properly as a prepared statement. Simplity does not check the syntax of the sql. Developer has to ensure that the prepared statement and the sql parameters are designed properly.
+|inputParameters|no|Refer ro SqlParamter attributes. Specifies the parameters that are in the right sequence for each of the ‘?’ in the prepared statement. 
+|inputRecordName|no|If you have a record whose fields are in the right order for this prepared statement, use this feature rather than listing inputParameters.
+|outputRecordName|no|This is the preferred way to specify the output.
+|ouputParameters|no|In case you do not have a re-use for a record as output, you may list the output parameters instead of specifying a record name. Provide the output fields in the right order. name and dataType are the attributes of an output parameter.
+|=======
 
-mutliselect : Data extraction sql. More than one row may be returned. (like filter)
+**SQL Parameter **
 
-update: data manipulation  sql. Number of Rows affected is returned.
-preparedStatement
-yes
-sql formatted properly as a prepared statement. Simplity does not check the syntax of the sql. Developer has to ensure that the prepared statement and the sql parameters are designed properly.
-inputParameters
-no
-Refer ro SqlParamter attributes. Specifies the parameters that are in the right sequence for each of the ‘?’ in the prepared statement. 
-inputRecordName
-no
-If you have a record whose fields are in the right order for this prepared statement, use this feature rather than listing inputParameters.
-outputRecordName
-no
-This is the preferred way to specify the output.
-ouputParameters
-no
-In case you do not have a re-use for a record as output, you may list the output parameters instead of specifying a record name. Provide the output fields in the right order. name and dataType are the attributes of an output parameter.
-
-SQL Parameter 
 Sql parameter is used for both input and output parameters
 
-Attribute name
-Required?
-Description
-name
-yes
-Field name or column in a data sheet that has the value for this parameter at run time. 
-dataType
-yes
-one of the declared data types.
-defaultValue
-no
-if value is not found, this value is used
-isRequired
-no
-defaults to false. An error is generated if this is true and there is no defaultValue and the parameter has no value at run time.
+|=======
+|Attribute name|Required?|Description
+|name|yes|Field name or column in a data sheet that has the value for this parameter at run time. 
+|dataType|yes|one of the declared data types.
+|defaultValue|no|if value is not found, this value is used
+|isRequired|no|defaults to false. An error is generated if this is true and there is no defaultValue and the parameter has no value at run time.
+|=======
 
+**Stored Procedure**
 
-
-Stored Procedure
 This component is a wrapper on a procedure that is available in the rdbms. For example a PL-SQL procedure saved in Oracle. You specify all the details that are required to invoke a procedure. These details can be extracted from db using metadata. We intend to develop a tool for that. At this time, you have to manually specify details and ensure that the types and sequence match.
 Stored procedures, once defined like this, can be used in any service with executes action, or in your custom jva class. 
-Attribute name
-Required?
-Description
-name
-yes
-Unique within a module.  This need not be the actual procedure name inside the db. In fact, we recommend that you follow a camelCase naming convention that is more common than the ‘_’ that is common in db.
-moduleName
-no
-Should match the folder structure under which this component is saved. If a.b.c is the published name of this procedure then module name is a.b, procedure name is c, and the component is saved as /a/b/c.xml  under the root folder meant for stored procedure (/sp/).
-procedureName
-yes
-name of the procedure in the data base.
-parameters
-no
-list of parameters. Refer to Procedure Parameter attributes.
-firstParameterIsForReturnedValue
-no
-It is possible that your procedure is designed to return a value. (Not recommended, but no harm if it is already designed that way) In such a case, you should specify that as the first parameter in parameters, and set this attribute to true. 
-outputRecordNames
-no
-It is possible to write procedures that return one or more result sets. Provide a comma separated list of fully qualified record corresponding to the result sets.
+|=======
+|Attribute name|Required?|Description
+|name|yes|Unique within a module.  This need not be the actual procedure name inside the db. In fact, we recommend that you follow a camelCase naming convention that is more common than the ‘_’ that is common in db.
+|moduleName|no|Should match the folder structure under which this component is saved. If a.b.c is the published name of this procedure then module name is a.b, procedure name is c, and the component is saved as /a/b/c.xml  under the root folder meant for stored procedure (/sp/).
+|procedureName|yes|name of the procedure in the data base.
+|parameters|no|list of parameters. Refer to Procedure Parameter attributes.
+|firstParameterIsForReturnedValue|no|It is possible that your procedure is designed to return a value. (Not recommended, but no harm if it is already designed that way) In such a case, you should specify that as the first parameter in parameters, and set this attribute to true. 
+|outputRecordNames|no|It is possible to write procedures that return one or more result sets. Provide a comma separated list of fully qualified record corresponding to the result sets.
+|=======
 
+**Procedure Parameter **
 
-Procedure Parameter 
 Stored procedure parameter has the following attributes.
 
-Attribute name
-Required?
-Description
-name
-yes
-Field name or column in a data sheet that has the value for this parameter at run time. This may or may not be the same as the name with which stored procedure is defined. Remember that the procedure parameters are passed by order, and not by matching names.
-dataType
-yes
-one of the declared data types.
-defaultValue
-no
-if value is not found, this value is used
-isRequired
-no
-defaults to false. An error is generated if this is true and there is no defaultValue and the parameter has no value at run time.
-inoutType
-no
-input, output or inOut
-sqlObjectType
-no
-relevant if this parameter is a data structure/object as per db definition. This MUST match the declaration in the sp. 
-recordName
-no
-required if sqlObjectType is specified. This record must have fields that match the order and type as in the data-structure/object definition in the rdbms.
-isArray
-no
-true if the parameter is an array
-sqlArrayType
-no
-required if isArray is set to true. Should match the name as defined in the rdbms.
+|=======
+|Attribute name|Required?|Description
+|name|yes|Field name or column in a data sheet that has the value for this parameter at run time. This may or may not be the same as the name with which stored procedure is defined. Remember that the procedure parameters are passed by order, and not by matching names.
+|dataType|yes|one of the declared data types.
+|defaultValue|no|if value is not found, this value is used
+|isRequired|no|defaults to false. An error is generated if this is true and there is no defaultValue and the parameter has no value at run time.
+|inoutType|no|input, output or inOut
+|sqlObjectType|no|relevant if this parameter is a data structure/object as per db definition. This MUST match the declaration in the sp. 
+|recordName|no|required if sqlObjectType is specified. This record must have fields that match the order and type as in the data-structure/object definition in the rdbms.
+|isArray|no|true if the parameter is an array
+|sqlArrayType|no|required if isArray is set to true. Should match the name as defined in the rdbms.
+|=======
 
+**Record**
 
-
-
-
-
-Record
 Table, entity and data-structure are the other possible names for this component. Essentially we define a group of fields into a record and use it for different purposes. A record helps us in implementing one of the golden rules of design : DRY (Do not Repeat Yourself) Once a record is defined, we can use it to represent a database table/view, or a data structure for a parameter for a stored procedure, or set of fields that are expected as input from client etc. We have three types of records:
 1. Storage: represents a record that is stored as part of your data base.  A storage record maps directly to a table in your RDBMS. Note that only storage records can be used for writing to the data base. (add/modify/delete)
 2. View: represents a record as seen by end-users. Typically a view has either a subset of fields from a storage record, or it is formed by picking fields from a set of related storage records. For example when you show details of a customer on a page, you may want to show total order value of this customer, number of pending orders etc.
