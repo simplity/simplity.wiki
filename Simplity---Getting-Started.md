@@ -5,37 +5,37 @@ Clone the repo https://github.com/simplity/simplity and then run mvn install wit
 Step 2 – Creating Project
 * Create a new "Maven Project" in eclipse. 
 * Configure web.xml to have the following entry.
-<servlet>
-<servlet-name>SimplityStartup</servlet-name>
-<servlet-class>org.simplity.http.Startup</servlet-class>
-<load-on-startup>1</load-on-startup>
-</servlet>
-<servlet>
-<servlet-name>s</servlet-name>
-<servlet-class>org.simplity.http.Serve</servlet-class>
-</servlet>
-<servlet-mapping>
-<servlet-name>s</servlet-name>
-<url-pattern>*._s</url-pattern>
-</servlet-mapping>
+    <servlet>
+    <servlet-name>SimplityStartup</servlet-name>
+    <servlet-class>org.simplity.http.Startup</servlet-class>
+    <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+    <servlet-name>s</servlet-name>
+    <servlet-class>org.simplity.http.Serve</servlet-class>
+    </servlet>
+    <servlet-mapping>
+    <servlet-name>s</servlet-name>
+    <url-pattern>*._s</url-pattern>
+    </servlet-mapping>
 * Other servlet-mappings are
-==> For authentication 
-<servlet>
-	<servlet-name>i</servlet-name>
+    ==> For authentication 
+    <servlet>
+    	<servlet-name>i</servlet-name>
 	<servlet-class>org.simplity.http.DefaultLogin</servlet-class>
-</servlet>
-<servlet>
+    </servlet>
+    <servlet>
 	<servlet-name>o</servlet-name>
 	<servlet-class>org.simplity.http.DefaultLogout</servlet-class>
-</servlet>
-<servlet-mapping>
+    </servlet>
+    <servlet-mapping>
 	<servlet-name>i</servlet-name>
 	<url-pattern>*._i</url-pattern>
-</servlet-mapping>
-<servlet-mapping>
+    </servlet-mapping>
+    <servlet-mapping>
 	<servlet-name>o</servlet-name>
 	<url-pattern>*._o</url-pattern>
-</servlet-mapping>
+    </servlet-mapping>
 
 ==> For file upload/download
 <servlet>
