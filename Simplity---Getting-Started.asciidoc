@@ -39,8 +39,9 @@
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
 
+____
          .=> For file upload/download
-
+____
         <servlet>
 	    <servlet-name>f</servlet-name>
 	    <servlet-class>org.simplity.http.Stream</servlet-class>
