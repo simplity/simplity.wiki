@@ -57,7 +57,6 @@
           <artifactId>kernel</artifactId>
           <version>x.x.x</version>
        </dependency>
-
     NOTE: Version no. should be the version of kernel in your local repo
     * Please make sure that folder structure under WEB-INF should be as follows.
     * comp folder is where we will be adding components of our applications. 
@@ -72,14 +71,14 @@
               xmlns="http://www.simplity.org/schema"   
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">        
           </application>
-
      NOTE: applicationId should be a unique name for the application.
-Step 4 – Creating the client.
-* Create helloWorld.html with the following content
-<!DOCTYPE html>
-<html>
-<head>
-<script type="text/javascript" src="js/simplity.js"></script>
+4. Creating the client.
+   * Create helloWorld.html with the following content
+
+         <!DOCTYPE html>
+         <html>
+         <head>
+            <script type="text/javascript" src="js/simplity.js"></script>
 </head>
 <body>
 <button onclick="submit()">Fetch</button>
