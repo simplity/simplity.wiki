@@ -1,18 +1,13 @@
-Application Configuration
-|=======
-|a|d
-|c|d
-|=======
+##Application Configuration##
 Application is configured by setting parameters in application.xml. By default this file is in WEB-INF folder in a web deployment.  Should there be a need, it is possible to keep it elsewhere though. We insist on an applicationId as the only required attribute in this, though we do not use it anywhere!!. For a useful application, you will probably set many more attributes. Remember that false is the default value for all our attributes.
-Attribute name
-Required?
-Description
-applicationId
-yes
-Unique name within a corporate infrastructure. We do not use it directly anywhere by default, but it should be useful if you have to get privileges to access corporate infrastructure like SSO. 
-sendTraceToClient
-no
-Simplity produces a simple trace of what happened during a service execution. This is logged using the logging infrastructure you choose, or onto the console of the server/log File by default. During development, it is quite handy for the developer to get them on to the client as well. For security reasons, you must set this to false in production. 
+|=======
+|Attribute name|Required?|Description
+|applicationId|yes|Unique name within a corporate infrastructure. We do not use it directly anywhere by default, but it should be useful if you have to get privileges to access corporate infrastructure like SSO. 
+|sendTraceToClient|no|Simplity produces a simple trace of what happened during a service execution. This is logged using the logging infrastructure you choose, or onto the console of the server/log File by default. During development, it is quite handy for the developer to get them on to the client as well. For security reasons, you must set this to false in production.
+|=======
+
+
+ 
 cacheComponents
 no
 One of the considerations of software development is the time and effort required for test-fix cycles. When you use Simplity, most of the functionality is delivered with components that are not java programs. They are xml files. This provides us with an opportunity to do end-to-end test-fix cycles without a re-build and restart, so long as the changes are to the xml files. However, we can avoid the over-head of repeated loading of these files in production by caching them on a need basis. If you set this attribute to true, xml files are loaded on a need basis, but once loaded, they are cached for repeated use.
