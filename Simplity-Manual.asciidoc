@@ -281,23 +281,28 @@ Though this is very similar to caching for a value of a field, the caching strat
 
 **Input Data**
 Input specification determines the input data that the client need to provide for this service.  
+|=======
 |Attribute name|Required?|Description
 |inputFields|no|refer to attributes of Input Field
 |inputRecords|no|refer to attributes of Input Record
 |attachmentFields|no|Applicable if attachment management is enabled for this application. Refer to attachmentAssistsnt in application.xml, comma separated list of field names that are associated with attachments. That is, a field that is designed to carry the key to an attachment that is stored outside. For example resumeId could be a field in the employeeMaster that is the key to the document that is stored outside.  Simplity takes care of picking the attachment from temporary storage based on the key in this field, saving it into permenant area using attachmentAssistant, and replacing the key in this field to the new key for tthis permenant storage.
 |attachmentColumns|no|similar to attachmentFields, but meant for columns in data sheets. Comma separated list of sheetName.columnName.
+|=======
+
 
 **inputField**
 
+|=======
 |Attribute name|Required?|Description
 |name|yes|As per your naming convention, but no spaces please
 |dataType|yes|Ensure that you define the right data type for this field, and not use generic ones like text/date. Data type definition is used for validating the data input.
 |isRequired|no|defaults to optional. Used for validating input.
 |defaultValue|no|in case you want to use a default value for a field that is required. Note that this value has no effect if the field is marked as optional.
-
+|=======
 
 **inputRecord **
 You use an input record to use a record that you have already defined. You have to use a record if you are expecting an array of data – either an array of primitive data, or a table of data (that is, array of records/data-structure)
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|fully qualified name of record
 |sheetName|no|Name of sheet (table) to which the array of data is to be extracted into. DO not specify this if data is not expected in an array.
@@ -313,27 +318,31 @@ You use an input record to use a record that you have already defined. You have 
 |parentSheetName|no|Used for receiving hierarchical data. If specified, rows for this record would be present as arrays in each row of the parent sheet with this sheet name as attribute name. <Refer to an example in tutorial>
 |linkColumnInThisSheet|no|Required if parentSheetName is specified. Name of the column in this sheet that has the key value of the parent sheet.
 |linkColumnInParentSheet|no|Required if parentSheetName is specified. Name of the column in the parent sheet that has the key value.
-
+|=======
 
 **Output Data**
 Output specification determines the data to be sent to client as a response to this service request. You may specify fields, sheet, or hierarchical data as output.
 Output specification is used only when the service succeeds. Hence we assume that the service context has all the right data to be sent to the client. We do not carry out any validation. 
+|=======
 |Attribute name|Required?|Description
 |fieldnames|no|comma separated list of fields to be returned
 |outputRecords|no|refer to Output Record
 |attachmentFields|no|refer to same attribute in Input Data. Simplity manages to retrieve the attachment using the key in this field, saves content into temp area, and changes this field value with the key to this temp area file.  
 |attachmentColumns|no|similar to attachmentFields, but meant for columns in data sheets. Comma separated list of sheetName.columnName.
 |sessionFields|no|if you need to save/update session fields, use this feature. For example if the user preferences are saved as session fields, and user changes a preference, then that service will have to reset the session field value.
+|=======
+
 
 **outputRecord**
 Use a record to specify fields, sheet or hierarchical data.
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|Fully qualified name of record
 |sheetName|no|If omitted, column field of this record are used for outputting fields. If sheet name is specified, a data sheet with this name is expected in the service context. Rows from this sheet are output as a sheet, or part of hierarchical data based on parentSheetName attribute.
 |parentSheetName|no|Name of the sheet of which this sheet is the child. Rows from this sheet are output as child rows of relevant parent row.
 |linkColumnInThisSheet|no|Required if parentSheetName is specified. Name of the column in this sheet that has the key value of the parent sheet.
 |linkColumnInParentSheet|no|Required if parentSheetName is specified. Name of the column in the parent sheet that has the key value.
-
+|=======
 
 **Actions**
 
@@ -342,21 +351,26 @@ Each action does a part of the over-all work. As far as possible, actions are to
 Simplity has been extensively used to deliver services that are part of transaction processing system. We have designed several actions that are well suited to carry out part of such transactions. For example the basic read/write operations from RDBMS.
 Service has a set of actions that are executed in sequence by default. However, we provide some features to conditionally execute, or iterate a sub-set over rows of a data sheet.
 Common Action Attributes
+|=======
 |Attribute name|Required?|Description
 |actionName|no|Required only if you use it as a destination of a jump-to action, or you want to use the returned value from this action. If this action returns a value, that value is added to the service context with field name as <actionName>Result. This can be used by subsequent steps. 
 We assign a default name to every action for our convenience and hence you may find some fields like “_action1Result” if you inspect content of context. You should not use these in any of your code, because we may change these in our subsequent versions.
 |executeOnCondition|no|An optional Boolean expression. If present, the expression is evaluated at run time and the action is executed only if it evaluates to true. Else the execution proceeds to next action.
 |executeIfRowsInSheet|no|Another way to set a condition for the action to execute. Not valid if executeOnCondition is specified. This action is executed only if the service context has the named sheet, and the sheet has at least one row
 |executeIfNoRowsInSheet|no|Complement of the above. Action is executed if sheet is not found, or there are no rows in the sheet.
+|=======
 
 **RDBMS based Actions**
+
 Dealing with data base is the core of any transaction processing system. We have designed a set of actions to help you in that. They have the following common attributes (in addition to all the common attributes of action)
+|=======
 |Attribute name|Required?|Description
 |successMessageName|no|Name of a message to be sent back to client in case the action succeeds. Note that the message itself could be of type success/failure. For example, if you are looking to validate a new mail id, you may do a key-based read. And if the action succeeds, it means that the mail id already exists, and you would send an error message back to client.
 |successMessageParameters|no|Optional comma separated list of field names, whose values are used to format the message mentioned above. Note that the number of parameters and their sequence should match the parameterization design of the message.  Refer to message design for more details.
 |failureMessageName|no|Message to use used if the action fails.
 |failureMessageParameters|no|Optional comma separated list of field names, whose values are used to format the message mentioned above. Note that the number of parameters and their sequence should match the parameterization design of the message.  Refer to message design for more details.
 |stopIfMessageTypeIsError|no|This action will result in either a success, or a failure. If a message is associated with the result, and the message happens to be of type error, should the execution stop immediately, or should it continue. 
+|=======
 
 Important to remember that the service will ultimately result in “failure” if any message with error type is added at any time. Updates, if any, will be rolled back. This attribute does not affect this behavior. It only specifies whether the execution should stop immediately, or proceed as of now.
 
@@ -365,6 +379,7 @@ Important to remember that the service will ultimately result in “failure” i
 **Read Action**
 
 Read a row from the underlying table/view based on the primary key value. Columns from this row are set as field values in the service context. Rows from one r more child-tables can also be read as part of this action. This is a handy-feature when you have header and details design. Like when you read on order, you may want to read all its lines.
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|Fully qualified record name. This record should have field(s) marked as primary key for this action to be used.
 |inputSheetName|no|If this is not specified, primary key is assumed to be a field in service context. If sheet name is specified, then the keys for read operation are taken from sheet and output rows are put into output sheet.
@@ -374,73 +389,88 @@ If sheet name is specified, and if sheet is not received, we try and get the key
 A child record has recordName and sheetName as its attributes.  sheetName would default to the value determined based on record. 
 This feature is feasible only if the child record definition takes care of specifying the right parent record.
 If you have a service with just one read action, then you do not have to actually write such a service. Auto service (on-the-fly-service) feature allows a special service name get_recordName to be used as if you have written a service with a read action using that record. Child records are read based on settings in record specification.
+|=======
 
 **ReadWithSql Action**
 
 Use a sql to read data rows. Refer to sql definition as a building block for details. Rows from one or more child-tables can also be read as part of this action.
+|=======
 |Attribute name|Required?|Description
 |sqlName|yes|Fully qualified sql name. 
 |inputSheetName|no|If this is not specified, primary input fields for sql are assumed to be fields in the service context. If sheet name is specified, then the input fields for sql are columns in the sheet. 
 |outputSheetName|no|If specified, output data is copied to a sheet with this name. Else first (or only) row of the output is copied as fields in the service context.
 |childRecords|no|refer to read action.
+|=======
 
 **Filter Action**
 
 Read rows from the underlying table/view based on the filtering criteria. Rows from one or more child-tables can also be read as part of this action.
 Auto-service is available with a service name pattern of filter_recordName.
+|=======
 |Attribute name|Required?|Description
 |filteringRecordName|yes|Fully qualified record name. Filtering criteria is sequenced based on the input received for fields in this record.
 |outputRecordName|no|Defaults to filteringRecordName. Record that is used for selecting output columns. Note that if this is different from filteringRecordName, then care should be taken to ensure that the underlying view has columns to satisfy both the records.
 |inputSheetName|no|If this is not specified, input is expected in fields. If specified, we use first row of this sheet as input. We do no filter for each row of this sheet.
 |outputSheetName|no|Defaults to the sheet name associated with outputRecordName. 
 |childRecords|no|A child record has recordName and sheetName as its attributes.  sheetName would default to the value determined based on record. A child record should have declared one of its columns as a parentField.
+|=======
 
 **Save Action**
 
 Add, update or delete rows of data based on specification in a record. While adding we handle primary key generation, as well as values for fields like createdBy, created at etc.. 
 Concurrency is an issue while updating a row. We handle it if you declare a time-stamp field in your record (fieldType=”modifiedTimeStamp” and set use useTimestampForConcurrency=”true”)
 Auto service feature is available as save_recordName.
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|Fully qualified record name. Obviously, this record should be associated with a table, or in some cases, an updatable view.
 |saveAction|no|add, modify, delete or save. Save is the default. Save is valid only if primary key is to be generated. If key is supplied by client we modify that row, else we add a row with a new key. If key is not generated, then you must specify add/modify explicitly.   Special field named _saveAction is reserved for the value of save action. This is also the name of column in case input is in a data sheet. 
 |inputSheetName|no|If null, we assume one row is available as fields in service context. If the sheet has multiple rows, they are saved as a batch using jdbc. This method may have performance issues if thousands of rows are to be saved. You should consider alternate designs like ETL for large volume updates.
 |treatSqlErrorAsNoResult|no| At times, you may design an insert operation that will try to insert failing which you may want to update. In such cases, you may get a sql error on key-violation. By default we would raise an exception. You may alter this behavior with this keyword.
 |childRecords|no|You may save rows for one or more child tables as well using child records. If a parent row is added, then obviously all child rows are to be added. If the parent row is modified, you may either add/modify/delete child rows, or replace existing rows with new set of rows. This is possible if the child table is not referred by any other table. That is, primary key of the child table is not a foreign key in any other table. You indicate this design using replaceRows=”true”
+|=======
 
 **ExecuteSql Action**
 
 If a save action is not convenient for you to design your data operation, you may design your own sql. Refer to sql component specification. Such a sql is executed as a prepared statement using this action.
+|=======
 |Attribute name|Required?|Description
 |sqlName|yes|Fully qualified name of a sql component. It should be marked as toBeExecuted=”true”. 
 |inputSheetName|no|If null, we assume parameters are as fields in service context. If the sheet has multiple rows, they are executed as a batch using jdbc. This method may have performance issues if thousands of rows are to be saved. You should consider alternate designs like ETL for large volume updates.
 |treatSqlErrorAsNoResult|no| At times, you may design an insert operation that will try to insert failing which you may want to update. In such cases, you may get a sql error on key-violation. By default we would raise an exception. You may alter this behavior with this keyword.
+|=======
 
 **ExecuteSp Action**
 
 If your db operation is more complex, you may write a stored procedure and execute it using this action. Many applications are developed almost entirely in stored procedure on the server side. We recommend that you take a more practical approach and shift as much logic to application layer as possible. We encourage refactoring complex stored procedure into a set of service actions.
+|=======
 |Attribute name|Required?|Description
 |procedureName|yes|Fully qualified name of a stored procedure component. 
 |sheetNameForInputParameters|no|If null, we assume primitive input parameters are to be taken from fields in service context. Note that arrays/data-structures are always expected in data sheets. If the sheet is specified, we take only one row from it, and ignore other rows. We do not execute the stored procedure repeatedly. In case you need such a design, you may use loop action.
 |sheetNameForOutputParameters|no| Primitive output parameters are copied as fields into the service context by default. You may copy them to a row in a sheet by specifying this attribute.
 |outputSheetNames|no|It is possible for a stored procedure to return one or more result sets. If your stored procedure has such a design, then the sheet names can be over-ridden using a comma separated list. Sheet names generally default to the one derived from the record name.
+|=======
+
 
 **KeyValueList  Action**
 
 This action is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Auto-service feature is available with naming convention list_recordName. However this action is provided in case you want to send the list as part of another service.
 Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the  record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|Qualified name of record that represents the table/view. This record must have specified component.
 |outputSheetName|no|Defaults to sheet name for the record. List of values is returned in this sheet.
+|=======
+
 
 **ReadChildren  Action**
 
 Action that reads rows from one or more child records based on value of a parent key.  
-
+|=======
 |Attribute name|Required?|Description
 |recordName|yes|Qualified name of record that represents the table/view. This record must have specified component.
 |outputSheetName|no|Defaults to sheet name for the record. Rows are returned in this sheet.
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
-
+|=======
 
 **Business Logic**
 We recommend that the business logic be implemented using java code. A typical business logic should not be dependent on the actual rdbms operations, but should be based on data structure (that may well mimic tables in the rdbms). Such an approach separates database i/o operations from logic. A good business logic expects certain inputs in the service context. It carries out its logic and may
@@ -451,93 +481,113 @@ While we recommend that the java class dealing with business logic should not do
 
 **LogicAction**
 
+|=======
 |Attribute name|Required?|Description
 |className|yes|Fully qualified class name that implements org.simplity.tp.LogicInterface.
+|=======
 
 **ComplexLogicAction**
 
+|=======
 |Attribute name|Required?|Description
 |className|yes|Fully qualified class name that implements org.simplity.tp.ComplexLogicInterface.
+|=======
+
 And then there are the other actions that help you in managing errands…
 
 **AddMessage Action**
 You may add a message to service context using this action.
+|=======
 |Attribute name|Required?|Description
 |messageName|yes|Name of a message component.
 |parameters|no|If the message is parameterized, you may specify name of fields from which values are to be copied for these. , we assume primitive input parameters are to be taken from fields in service context. 
 |stopIfMessageTypeIsError|no| By default, we continue to execute the next action, even if the added message has a severity of error. Of course, the service is considered to have failed at the end if the context has at least one message with severity of error. If the execution has to stop immediately after adding this error message, here is the attribute for you.
-
+|=======
 
 **AddColumn Action**
 
 Add a column to a data sheet.
+|=======
 |Attribute name|Required?|Description
 |sheetName|yes|Name of the data sheet in the service context to which message component.
 |columnName|yes|If this column exists, it is replaced, else it is added. If columnValue or columnValueExpression is specified, then the column is added with values for each row. Otherwise the values would be “unknownValue”.
 |columnValueType|yes|text, integer, decimal, date or boolean.
 |columnValue|no|Value that would be same for all rows. For example columnValue=”25” or columnValue=”y”. If the value is not a constant, but the value of a field at run time, use $. For example columnValue=”$parentId”. 
 |columnValueExpression|no|Not valid if columnValue is specified. Should e valid expression that may contain columnNames of this sheet as variables. Expression must evaluate to a value type as mentioned in columnValueType. Expression is avaluated for each row while adding the column.
+|=======
+
 
 **CreateSheet Action**
 
 You can create a data sheet and add it to the service context. Data sheet has header row and zero or more data rows. Also, the data rows of a data sheet consistently have values for each column. That is each data row has exactly the same number of cells, and the data type of values of these cells are consistent for that column. 
+|=======
 |Attribute name|Required?|Description
 |sheetName|yes|sheet name to be created/replaced
 |data|yes|semicolon separated list of rows, first row being the column names. Each row is a comma separated list of values. For example data=”col1,col2col3;v1,12,b1;v2,23,b2;v3,35673,bbb”
-
+|=======
 
 **CopyRows Action**
 
 Copy all rows from a data sheet to another compatible data sheet. Two data sheets are compatible if they have the same number of columns, and the value types are same. Note that the column names could be different but the value types must be same. Rows are appended.
+|=======
 |Attribute name|Required?|Description
 |fromSheetName|yes|sheet name to copy from
 |toSheetName|yes|sheet name to copy to 
+|=======
 
 **CopyUserId Action**
 
 UserId is a sensitive field that has implication on privileges etc. You should avoid getting it from client. userId id saved in session on login, and is copied into the service context. You may want to copy this value into any other field you want to deal with. Use fieldname=””yourField” .
+|=======
 |Attribute name|Required?|Description
 |fieldname|yes|field name to which userId is to be copied to
-
+|=======
 
 **JumpTo Action**
 
 Actions are executed in sequence by default. However, you may want to either stop or jump to a different action instead of proceeding to the next action.
+|=======
 |Attribute |Required?|Description
 |toAction|yes|Name of the action to jump to. Following special names can be used
 *_stop : stop execution, and simulate as if the service has completed execution
 *_error: stop execution signaling an error, so that any transaction is rolled back
 *_break: valid inside a loop block. Execution continues after the loop
 *_continue: this loop is stopped and the next loop starts
+|=======
 
 **Log Action**
 
 Log values of fields and sheets into trace at this point.
+|=======
 |Attribute |Required?|Description
 |names|yes|Comma separated list of names of fields or data sheets to be logged. Values of these fields and sheets are written to the trace.
-
+|=======
 
 **Loop Action**
 
+|=======
 |Attribute |Required?|Description
 |sheetName|yes|data sheet to loop on. Actions specified for this loop are executed once for each row in this data sheet. Columns from a row are copied as fields in the service context for each loop.  This is broken if there is any JumpTo action that may have any special value, or is jumping to an action outside the block.
 |actions|yes|actions that make up the body of this loop
-
+|=======
 
 **RenameSheet Action**
 
 Rename a data sheet in the context
+|=======
 |Attribute |Required?|Description
 |sheetName|yes|existing sheet name
 |newSheetName|yes|new name for the sheet
+|=======
 
 **RowExists Action**
 
 Check whether a table/view has a row for a given key. You should provide a name for this action, so that the result of this action would be useful. For example if ationName=”checkCustomer”, then you will have a field named  checkCustomerResult with a Boolean value in that.
+|=======
 |Attribute |Required?|Description
 |recordName|yes|qualified record name
 |fieldName|no|defaults to key field name defined in the record. Field name in the context that has the value for the key field
-
+|=======
 
 **SetValue Action**
 
@@ -549,29 +599,33 @@ Set value for a field in service context. Creates a new field or replaces value 
 		  <expression>
 			 <![CDATA[  b * c – d + k ]]>
 
+|=======
 |Attribute name|Required?|Description
 |fieldName|yes|If this name is present in the service context, it is replaced, else added.
 |fieldValue|no|if the value to be assigned is a constant, or the value of a single field, use this attribute. Example amount=”20” or amount=”$otherAmount”.
 |expression|no|required if fieldValue is not specified. For example expression=”amoaunt – dscountPercent * amount / 100”.
-
+|=======
 
 **SubService Action**
 
 Invoke a service as an action. However, we do not use all aspects of service. For example,  when we define a service, we specify input and output.  These are not used when you invoke a service as a subservice action. Only the actions within the service are executed. Enclosing service should take care of input and output.  
+|=======
 |Attribute name|Required?|Description
 |serviceName|yes|fully qualified name of service.
+|=======
 
 **Suggest Action**
 
 Speciffically designed to provide suggested values for a google-suggest-like control on the client. Columns from matching rows are populated into the output sheet, based on a record definition.
 In a typical client design, it is quite likely that you have a service specifically to do just this one action. Keeping in our theme of avoiding boiler-plate ode, we provide a pseudo-service/auto-serice/on-the-fly-service for this.  A service named suggest_recordName can be used for this. 
+|=======
 |Attribute |Required?|Description
 |recordName|yes|Fully qualified name of a record component.
 |fieldToMatch|yes|Field name in the record that is to be used for matching with what user has typed so far. For example, it is customerName if user is typing an existing customer name.
 
 By default we use “contains anywhere” for matching. However, you may change that to “starts-with” by sending a Boolean value in a field named _matchStarting. For example in your json “_matchStarting”:true.
 |outputSheetName|no|Defaults to sheet name associated with the record.
-
+|=======
 
 **Client APIs**
 
