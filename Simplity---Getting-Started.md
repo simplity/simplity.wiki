@@ -20,7 +20,7 @@
         <servlet-mapping>
              <servlet-name>s</servlet-name>
              <url-pattern>*._s</url-pattern>
-         </servlet-mapping>`
+         </servlet-mapping>
 
 * Other servlet-mappings are
     ==> For authentication 
