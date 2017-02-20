@@ -6,7 +6,7 @@
     * Configure web.xml to have the following entry.
 
  
-        <servlet>
+        &lt;servlet&gt;
             <servlet-name>SimplityStartup</servlet-name>
             <servlet-class>org.simplity.http.Startup</servlet-class>
             <load-on-startup>1</load-on-startup>
