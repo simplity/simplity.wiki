@@ -1,24 +1,25 @@
-Steps to create Simple Application
+**Steps to create Simple Application**
 
-Step 1 ? Install the simplity kernel
-Clone the repo https://github.com/simplity/simplity and then run mvn install within the cloned git folder to install the simplity kernel in your local repo. 
-Step 2 – Creating Project
-* Create a new "Maven Project" in eclipse. 
-* Configure web.xml to have the following entry.
-    ` <servlet>`
-    `    <servlet-name>SimplityStartup</servlet-name>`
-    `    <servlet-class>org.simplity.http.Startup</servlet-class>`
-    <load-on-startup>1</load-on-startup>
-    </servlet>
-    <servlet>
-    <servlet-name>s</servlet-name>
-    <servlet-class>org.simplity.http.Serve</servlet-class>
-    </servlet>
-    <servlet-mapping>
-    <servlet-name>s</servlet-name>
-    <url-pattern>*._s</url-pattern>
-`    </servlet-mapping>`
-   
+1. Install the simplity kernel: Clone the repo https://github.com/simplity/simplity and then run mvn install within the cloned git folder to install the simplity kernel in your local repo. 
+2. Creating Project
+    * Create a new "Maven Project" in eclipse. 
+    * Configure web.xml to have the following entry.
+
+ 
+        <servlet>
+            <servlet-name>SimplityStartup</servlet-name>
+            <servlet-class>org.simplity.http.Startup</servlet-class>
+            <load-on-startup>1</load-on-startup>
+        </servlet>
+        <servlet>
+             <servlet-name>s</servlet-name>
+             <servlet-class>org.simplity.http.Serve</servlet-class>
+        </servlet>
+        <servlet-mapping>
+             <servlet-name>s</servlet-name>
+             <url-pattern>*._s</url-pattern>
+         </servlet-mapping>`
+
 * Other servlet-mappings are
     ==> For authentication 
     <servlet>
@@ -140,6 +141,7 @@ connectionString="jdbc:h2:file:/db/classicmodels;user=sa;"
 logSqls="true"
       
       Or
+      ssdf
 ==> JNDI details
 dbVendor="h2"
 dataSourceName="java:comp/env/jdbc/nomination"
