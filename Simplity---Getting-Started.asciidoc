@@ -91,7 +91,6 @@
                var submit = function(){
 	           Simplity.getResponse("helloWorld",null,onSuccess);
                }
-
               var onSuccess = function(json){
 	          console.log(json);
                }
@@ -128,78 +127,63 @@
 Now run the application and observe the output in browser console.
 
 ** DB Related Transactions: **
-* DB Configuration
-o Configure DB details in application.xml as follows
+    * DB Configuration
+        o Configure DB details in application.xml as follows
 
-==> Connection string details
-dbVendor="h2"
-dbDriverClassName="org.h2.Driver"
-connectionString="jdbc:h2:file:/db/classicmodels;user=sa;" 
-logSqls="true"
+        *Connection string details
+
+        dbVendor="h2"
+        dbDriverClassName="org.h2.Driver"
+        connectionString="jdbc:h2:file:/db/classicmodels;user=sa;" 
+        logSqls="true"
       
-      Or
-      ssdf
-==> JNDI details
-dbVendor="h2"
-dataSourceName="java:comp/env/jdbc/nomination"
-logSqls="true"
+       Or
 
-* Creating Record to store DB data
-o Create a record named Employees.xml under comp/rec with the following content.
-<?xml version="1.0" encoding="UTF-8"?>
-<record xmlns="http://www.simplity.org/schema" 
-	  name="Employees" 
-            tableName="EMPLOYEES" 
-            okToSelectAll="true">
-<fields>
-   <field name="employeeNumber" dataType="_number" fieldType="primaryKey"/>         
-   <field name="lastName" dataType="_text"/>
-   <field name="firstName" dataType="_text"/>
-   <field name="email" dataType="_text/>   
-   <field name="jobTitle" dataType="_text"/>
-</fields>
-</record>
+        *JNDI details
+
+        dbVendor="h2"
+        dataSourceName="java:comp/env/jdbc/nomination"
+        logSqls="true"
+
+    * Creating Record to store DB data
+        *Create a record named Employees.xml under comp/rec with the following content.
+
+        <?xml version="1.0" encoding="UTF-8"?>
+        <record xmlns="http://www.simplity.org/schema" 
+	      name="Employees" 
+              tableName="EMPLOYEES" 
+              okToSelectAll="true">
+            <fields>
+               <field name="employeeNumber" dataType="_number" fieldType="primaryKey"/>         
+               <field name="lastName" dataType="_text"/>
+               <field name="firstName" dataType="_text"/>
+               <field name="email" dataType="_text/>   
+               <field name="jobTitle" dataType="_text"/>
+            </fields>
+        </record>
       
 NOTE:  Ensure that tableName and the column/field names in record are present in the DB.
 
+    * Creating service to get DB data
 
-
-
-* Creating service to get DB data
-
-<?xml version="1.0" encoding="UTF-8"?>
-<service name="helloWorld" 
-             dbAccessType="readWrite"
-	   xmlns="http://www.simplity.org/schema"> 
-<actions>
-      <filter filterRecordName="Employees" outputSheetName="employees">	        
-	</filter>
-</actions>
-<outputData>	
-	<outputRecords>
-		<outputRecord sheetName="employees"/>		
-      </outputRecords>
-</outputData>
-</service>
-
-
+        <?xml version="1.0" encoding="UTF-8"?>
+        <service name="helloWorld" 
+                 dbAccessType="readWrite"
+	         xmlns="http://www.simplity.org/schema"> 
+            <actions>
+                  <filter filterRecordName="Employees" outputSheetName="employees">	        
+	          </filter>
+            </actions>
+            <outputData>	
+	        <outputRecords>
+		    <outputRecord sheetName="employees"/>		
+                </outputRecords>
+            </outputData>
+        </service>
 
 NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-Utilities:
+** Utilities:**
 * XML Template proposals
 o Copy schema folder of Simplity to WEB-INF folder.
 o Schema has the grammar that will guide us in creating the components.
@@ -225,7 +209,6 @@ archetype:generate
 
 
 * Apply and run the configuration to generate the simplity folder structure in your application from archetype.
-
 
 
 
