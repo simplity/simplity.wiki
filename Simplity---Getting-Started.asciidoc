@@ -62,6 +62,7 @@ NOTE: Version no. should be the version of kernel in your local repo
     * Please make sure that folder structure under WEB-INF should be as follows.
     * comp folder is where we will be adding components of our applications. 
     * Copy simplity folder under webapp folder. This has just one .js file that we are going to use on the client.
+
 3. Application Configuration
     * Configure application.xml under WEB-INF as follows.
 
@@ -73,7 +74,7 @@ NOTE: Version no. should be the version of kernel in your local repo
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">        
           </application>
 
-**NOTE:** applicationId should be a unique name for the application.
+NOTE: applicationId should be a unique name for the application.
 
 4. Creating the client.
     * Create helloWorld.html with the following content
@@ -121,7 +122,7 @@ NOTE: Version no. should be the version of kernel in your local repo
         <inputFields>
     </inputData>
 	
-**NOTE:** inputField names should be the key names of JSON data which is sent from client.
+NOTE: inputField names should be the key names of JSON data which is sent from client.
 Now run the application and observe the output in browser console.
 
 **DB Related Transactions:**
@@ -160,7 +161,7 @@ Now run the application and observe the output in browser console.
             </fields>
         </record>
       
-**NOTE:**  Ensure that tableName and the column/field names in record are present in the DB.
+NOTE:  Ensure that tableName and the column/field names in record are present in the DB.
 
     * Creating service to get DB data
 
@@ -179,7 +180,7 @@ Now run the application and observe the output in browser console.
             </outputData>
         </service>
 
-**NOTE:** Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
+NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
 
 **Utilities:**
 
