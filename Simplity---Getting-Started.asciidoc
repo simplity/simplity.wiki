@@ -128,7 +128,7 @@
 
     * DB Configuration
         ** Configure DB details in application.xml as follows
-        ** Connection string details
+            *** Connection string details
 
         dbVendor="h2"
         dbDriverClassName="org.h2.Driver"
@@ -137,7 +137,7 @@
       
          Or
 
-        ** JNDI details
+            *** JNDI details
 
         dbVendor="h2"
         dataSourceName="java:comp/env/jdbc/nomination"
