@@ -1,4 +1,6 @@
 Application Configuration
+|a|d|
+|c|d|
 Application is configured by setting parameters in application.xml. By default this file is in WEB-INF folder in a web deployment.  Should there be a need, it is possible to keep it elsewhere though. We insist on an applicationId as the only required attribute in this, though we do not use it anywhere!!. For a useful application, you will probably set many more attributes. Remember that false is the default value for all our attributes.
 Attribute name
 Required?
