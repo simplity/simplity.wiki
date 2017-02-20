@@ -1,46 +1,46 @@
-Service Feature List
+**Service Feature List**
 This document provides a complete list of features. Features are structured with numbering than be used for organizing tests. We intend to provide link back to these numbers in test plans.
 
 1. Service definitions can be organized into modules. This is for convenience. moduleName attribute is of the form a.b.c etc.. Naming and storage follow the Java package and class convention. That is, the .xml file must be stored in the folder structure that mimics the module name. Service names within a module are to be unique but different services across modules may have the same name. A fully qualified service name is to be used to refer to a service. E.g. moduleName=”inv.stock” name=”issueMaterial”. File named issueMaterial.xml is expected in sub-folder /inv/stock/. This service is to be referred as “inv.stock.issueMaterial”
 2. User defined service: A service can be completely managed by a custom code.  className=”fullyQualifiedName” is to be used for this. This class must implement org.simplity.service.ServiceInterface.  Once this is specified, other attributes are all ignored. (except of course the name and moduleName attribute)
 3. RDBMS access and transaction management:  A data base connection of the right type is made available to the service and commit/rollback is handled by Simplity.
-3.1. dbAccessType attribute is used to declare the type of db-access. “none”, “readWrite”, “readOnly” and “autoCommit” are the valid values.
-3.1.1. If dbAccessType is ‘readWrite” then a transaction is initiated before the actions of the service are called. This is committed if and only if the service exits normally, and the service context has no errors in them. Else the transaction is rolled-back. A service is modeled as a single RDBMS transaction by default.
-3.1.2. Connection object is made available to custom java action. However, the custom code should not alter the transaction (no commit/rollback/begin etc..) This is to stick to the underlying principle that one service is one rdbms transaction. However, in case of a specific requirement, use code can get another connection and do the needful.
-3.2. Connection details are configured at the application level
-       3.2.1. connectionString, dbDriver and dbDriverClassName attributes in application.xml can be used.
-       3.2.2. It is a better practice to use dbVendor and dataSourceName attributes instead of connection string. It provides more flexibility to database administrator. 
-3.3. Uunderlying RDBMS associates a default schema for a given credential. This is the schema that is used by all services by default. However, if the project need to use more than one schema:
-       3.3.1. Additional schemas and the required credentials can be given in application.xml using schemaDetails elements.
-       3.3.2. A service can choose one of these alternative schemas. Simplity creates connection using this schema.
-       3.3.3. It is not advisable for a service to have more than one RDBMS transaction boundaries. However, in case it is required, and the different transactions happen to be with different schema, a user code has the flexibility to do so.
+a. dbAccessType attribute is used to declare the type of db-access. “none”, “readWrite”, “readOnly” and “autoCommit” are the valid values.
+i. If dbAccessType is ‘readWrite” then a transaction is initiated before the actions of the service are called. This is committed if and only if the service exits normally, and the service context has no errors in them. Else the transaction is rolled-back. A service is modeled as a single RDBMS transaction by default.
+ii. Connection object is made available to custom java action. However, the custom code should not alter the transaction (no commit/rollback/begin etc..) This is to stick to the underlying principle that one service is one rdbms transaction. However, in case of a specific requirement, use code can get another connection and do the needful.
+b. Connection details are configured at the application level
+       i. connectionString, dbDriver and dbDriverClassName attributes in application.xml can be used.
+       ii. It is a better practice to use dbVendor and dataSourceName attributes instead of connection string. It provides more flexibility to database administrator. 
+c. Uunderlying RDBMS associates a default schema for a given credential. This is the schema that is used by all services by default. However, if the project need to use more than one schema:
+       i. Additional schemas and the required credentials can be given in application.xml using schemaDetails elements.
+       ii. A service can choose one of these alternative schemas. Simplity creates connection using this schema.
+       iii. It is not advisable for a service to have more than one RDBMS transaction boundaries. However, in case it is required, and the different transactions happen to be with different schema, a user code has the flexibility to do so.
 4. Input Data Specification : Expected input for a service can be specified. Simplity parses request data for these input and invokes the requested service only if the input data passes all validations. In case of any validation error, a response is sent back to client with appropriate messages. 
-4.1. Input may contain fields. These are extracted into the fields collection in service context.
-       4.1.1. Field is identified by a name. name is to be unique for a service. However, it may be the same as column name of any other list/table data.
-       4.1.2. Field must be associated with a pre-defined dataType. Value of the field as received from client is validated using the dataType specification.
-       4.1.3. A default value may be specified for a field. This value is deemed to have been supplied by client if it is missing or is empty.
-       4.1.4. Field may be marked as mandatory.(isRequired=”true”) Validation error is raised if user does not supply a value for a field marked as mandatory. Empty text field is deemed to be not-specified.
-4.2. Input may contain records. A record may be used to get fields or a list/table of rows.
-4.2.1. If sheetName is specified, then input is expected in array. Else fields are expected as attributes. Accordingly, data is parsed into fields, or into a data sheet. 
-4.2.2. In case input is expected as a single row in a sheet, but you want it to be extracted into fields collection, then extractIntoFields may be set to true. Additional rows, if any, are ignored.
-4.2.3. If array is not received as per sheetName, and minRows is not set to more than one, then we try and extract fields instead of sheet. That is, we assume as if sheetName is not specified.
-4.2.4. A record specification is mandatory to specify the fields/columns in an array to be extracted into a data sheet.
-4.2.5. Record is used with  specific purpose. “read”, “filter”, “save” and “subset” are possible values.
-4.2.5.1. “read”  means it is meant to read this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored.
-4.2.5.2. “ filter” means the fields in this record are used to specify filtering criterion to get a subset of rows .
-4.2.5.2.1. Each field is assumed to be optional. 
-4.2.5.2.2. Field value is validated for the value-type (like numeric/date etc.) but dataType specification is not used for validation. For example a dataType may have min-length of 5, but as filter field we accept even if only one character is specified. 
-4.2.5.2.3. Each field may optionally have an associated condition named as fieldNameOperator. For example if fieldName=”cusomerName” then customerNameOperator. If this is missing, a value of ‘=’ is assumed.
-4.2.5.2.3.1. ‘=’ means exact match. 
-4.2.5.2.3.2. ‘!=’ means should not match.
-4.2.5.2.3.3. ‘<’ means less than. Valid only for numeric and date fields.
-4.2.5.2.3.4. ‘>’ means greater than. Valid for numeric and date fields.
-4.2.5.2.3.5. ‘<=’ means less than or equal. Valid for numeric and date fields.
-4.2.5.2.3.6. ‘>=’ means greater than or equal. Valid for numeric and date fields.
-4.2.5.2.3.7. ‘><’ means value is to be a range(inclusive). fieldValue is from-value. fieldNameTo is the name field. For example amount=”10” amountOperator=”><” amountTo=”20” will match rows with amount fild between 10 and 20 (inclusive)
-4.2.5.2.3.8. ‘~’ means containing this text anywhere
-4.2.5.2.3.9. ‘^’ means field that starts with this text
-4.2.5.2.3.10. ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green.
+a. Input may contain fields. These are extracted into the fields collection in service context.
+       i. Field is identified by a name. name is to be unique for a service. However, it may be the same as column name of any other list/table data.
+       ii. Field must be associated with a pre-defined dataType. Value of the field as received from client is validated using the dataType specification.
+       iii. A default value may be specified for a field. This value is deemed to have been supplied by client if it is missing or is empty.
+       iv. Field may be marked as mandatory.(isRequired=”true”) Validation error is raised if user does not supply a value for a field marked as mandatory. Empty text field is deemed to be not-specified.
+b. Input may contain records. A record may be used to get fields or a list/table of rows.
+i. If sheetName is specified, then input is expected in array. Else fields are expected as attributes. Accordingly, data is parsed into fields, or into a data sheet. 
+ii. In case input is expected as a single row in a sheet, but you want it to be extracted into fields collection, then extractIntoFields may be set to true. Additional rows, if any, are ignored.
+iii. If array is not received as per sheetName, and minRows is not set to more than one, then we try and extract fields instead of sheet. That is, we assume as if sheetName is not specified.
+iv. A record specification is mandatory to specify the fields/columns in an array to be extracted into a data sheet.
+v. Record is used with  specific purpose. “read”, “filter”, “save” and “subset” are possible values.
+* “read”  means it is meant to read this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored.
+* “ filter” means the fields in this record are used to specify filtering criterion to get a subset of rows .
+** Each field is assumed to be optional. 
+** Field value is validated for the value-type (like numeric/date etc.) but dataType specification is not used for validation. For example a dataType may have min-length of 5, but as filter field we accept even if only one character is specified. 
+** Each field may optionally have an associated condition named as fieldNameOperator. For example if fieldName=”cusomerName” then customerNameOperator. If this is missing, a value of ‘=’ is assumed.
+*** ‘=’ means exact match. 
+*** ‘!=’ means should not match.
+*** ‘<’ means less than. Valid only for numeric and date fields.
+*** ‘>’ means greater than. Valid for numeric and date fields.
+*** ‘<=’ means less than or equal. Valid for numeric and date fields.
+*** ‘>=’ means greater than or equal. Valid for numeric and date fields.
+*** ‘><’ means value is to be a range(inclusive). fieldValue is from-value. fieldNameTo is the name field. For example amount=”10” amountOperator=”><” amountTo=”20” will match rows with amount fild between 10 and 20 (inclusive)
+*** ‘~’ means containing this text anywhere
+*** ‘^’ means field that starts with this text
+*** ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green.
 4.2.5.3. “save” means this is used for add/modify operation. In addition to fields in the record, a special field named as _saveAction may be sent by client with one of the following values.
 4.2.5.3.1. “add” means the row is to be added. 
 4.2.5.3.2. “modify” means the row is to be modified with the new values.
