@@ -8,7 +8,7 @@
 `asdasd`
 
 
-        <servlet>
+        `<servlet>
             <servlet-name>SimplityStartup</servlet-name>
             <servlet-class>org.simplity.http.Startup</servlet-class>
             <load-on-startup>1</load-on-startup>
@@ -20,7 +20,7 @@
         <servlet-mapping>
              <servlet-name>s</servlet-name>
              <url-pattern>*._s</url-pattern>
-         </servlet-mapping>
+         </servlet-mapping>`
 
 * Other servlet-mappings are
     ==> For authentication 
