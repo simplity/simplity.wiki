@@ -20,7 +20,7 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
-            * For authentication 
+            ** For authentication 
 
         <servlet>
     	    <servlet-name>i</servlet-name>
@@ -39,7 +39,7 @@
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
 
-             * For file upload/download
+             ** For file upload/download
 
         <servlet>
 	    <servlet-name>f</servlet-name>
@@ -127,6 +127,7 @@ NOTE: inputField names should be the key names of JSON data which is sent from c
 Now run the application and observe the output in browser console.
 
 **DB Related Transactions:**
+
     * DB Configuration
         ** Configure DB details in application.xml as follows
         ** Connection string details
