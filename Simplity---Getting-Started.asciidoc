@@ -58,7 +58,7 @@
           <version>x.x.x</version>
        </dependency>
 
-  NOTE: Version no. should be the version of kernel in your local repo
+NOTE: Version no. should be the version of kernel in your local repo
 
     * Please make sure that folder structure under WEB-INF should be as follows.
     * comp folder is where we will be adding components of our applications. 
