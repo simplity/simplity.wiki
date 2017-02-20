@@ -7,7 +7,7 @@
 
 
 
-   `sdfsf`  
+   `<servlet>`  
         <servlet>
             <servlet-name>SimplityStartup</servlet-name>
             <servlet-class>org.simplity.http.Startup</servlet-class>
