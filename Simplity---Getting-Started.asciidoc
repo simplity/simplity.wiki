@@ -20,9 +20,7 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
-----
-        .==> For authentication 
-----
+        * For authentication 
         <servlet>
     	    <servlet-name>i</servlet-name>
 	    <servlet-class>org.simplity.http.DefaultLogin</servlet-class>
@@ -39,9 +37,8 @@
 	    <servlet-name>o</servlet-name>
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
-----
-         => For file upload/download
-----
+
+         * For file upload/download
 
         <servlet>
 	    <servlet-name>f</servlet-name>
@@ -59,6 +56,7 @@
           <artifactId>kernel</artifactId>
           <version>x.x.x</version>
        </dependency>
+
     NOTE: Version no. should be the version of kernel in your local repo
     * Please make sure that folder structure under WEB-INF should be as follows.
     * comp folder is where we will be adding components of our applications. 
