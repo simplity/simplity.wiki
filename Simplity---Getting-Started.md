@@ -5,6 +5,8 @@
     * Create a new "Maven Project" in eclipse. 
     * Configure web.xml to have the following entry.
 
+
+`a+b=c`
  
         &lt;servlet&gt;
             <servlet-name>SimplityStartup</servlet-name>
