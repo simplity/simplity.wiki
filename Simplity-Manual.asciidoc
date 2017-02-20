@@ -30,82 +30,50 @@ Note that the designated loginService is invoked with this userId whiel trying a
 |attachmentAssistant|no|Simplity provides plugin for saving and retrieving attachments (files) as an alternative to saving them as part of an rdbms row. Corporates may have central infrastructure, in which case you write your class that implements AttachmentAssistant interface. Leave this null if you can get away with the default plugin available (that requires setting attachmentsFolderPath attribute.
 |attachmentsFolderPath|no|A simple approach to save attachments is to use a folder for the same. We provide a ready plugin in case this approach is suitable for you. Just specify a folder that is accessible to web tier as well as app tier, and Simplity manages the rest. 
 |=======
-Deploying the Application
+##Deploying the Application##
 Simplity based application can be hosted in a variety of ways, because the application by itself assumes no infrastructure except a JVM. Service request can be routed through Agents. HttpAgent is one such agent. It is designed to be called from a servlet.  We provide a sample servlet called Serve that assumes that security is handled by other means. Similarly we provide DefaultLogin and defaultLogout  servlets.
 These servlets need to be configured in web.xml. If Simplity client is used, Serve should be mapped to *._s, DefaultLogin to *._i and defaultLogout to *._o. In case you use attachments, Stream needs to be mapped to *._s we use these extensions to provide maximum flexibility in deploying the application with different folder structures.
 Refer to web.xml file in the tutorial for an example. 
 
-Message
+##Message##
 Messages help us send non-data response to client in a structured and manageable way.  Messages can have placeholders for run-time values. Messages can be translated to the desired language before responding back to client.
 Messages are organized in one or more files under msg/ folder. Attributes of messages are:
-Attribute name
-Required?
-Description
-name
-yes
-Should be unique across all files. 
-text
-yes
-Text of the message in English. This may contain place holders for run-time parameters like $1, $2 etc.. Message is formatted at run time by replacing these place holders with the values that are made available.
-messageType
-yes
-error, warning, info and success. We have fixed meaning for type=error. Other types are for mean for client to render them with appropriate style.
+|=======
+|Attribute name|Required?|Description
+|name|yes|Should be unique across all files. 
+|text|yes|Text of the message in English. This may contain place holders for run-time parameters like $1, $2 etc.. Message is formatted at run time by replacing these place holders with the values that are made available.
+|messageType|yes|error, warning, info and success. We have fixed meaning for type=error. Other types are for mean for client to render them with appropriate style.
+|=======
 
 
-
-Data Type
+##Data Type##
 A data type component defines the restrictions on the values a field can have. Its primary purpose is to validate values that are received from the client.  Data types are organized into one or more files inside /dt/ folder. Data type names are to be unique across all files for a project. Simplity internally uses some data types that are defined in kernel.xml. All the names start with _ to avoid clash with project specific data types. Though it is alright to use these data types, we recommend that you define all the data types that you use in your project.
 Data types may also be used to automate validations on the client side. There are utilities to generate scripts for data types that can be triggered to validate data before making a service request.
 Common attributes for all data types
-Attribute name
-Required?
-Description
-name
-yes
-Should be unique across all files. 
-messageName
-no
-Specific message name to be used to raise an error if a field of this data type fails validation
-sqlType
-no
-Use this feature if you want to use record definitions to create data base tables
-formatter
-no
-Use this feature if you use data types on your client side. This is a java script function name that is triggered while rendering the field value
-valueList
-no
-Feature to create enumerated types. For example “red,blue,yellow” or “1:red,2:blue,3:yellow”. In the first case value is text, while in the second case value is number, but client uses it as text
-description
-no
-documents this data type. Also, this is used as message in case messageName is not specified
+|=======
+|Attribute name|Required?|Description
+|name|yes|Should be unique across all files. 
+|messageName|no|Specific message name to be used to raise an error if a field of this data type fails validation
+|sqlType|no|Use this feature if you want to use record definitions to create data base tables
+|formatter|no|Use this feature if you use data types on your client side. This is a java script function name that is triggered while rendering the field value
+|valueList|no|Feature to create enumerated types. For example “red,blue,yellow” or “1:red,2:blue,3:yellow”. In the first case value is text, while in the second case value is number, but client uses it as text
+|description|no|documents this data type. Also, this is used as message in case messageName is not specified
+|=======
 
-Text data type
-Attribute name
-Required?
-Description
-minLength
-no
-minimum number of characters
-maxLength
-no
-maximum number of characters
-regex
-no
-pattern as per java syntax
+##Text data type##
+|=======
+|Attribute name|Required?|Description
+|minLength|no|minimum number of characters
+|maxLength|no|maximum number of characters
+|regex|no|pattern as per java syntax
+|=======
 
-Numeric data type
-Attribute name
-Required?
-Description
-minValue
-no
-minimum integer value, ignoring fractions
-maxValue
-no
-maximum integral value ignoring fractions
-nbrFractionDigits
-no
-0 means this is integral. Number of decimal places to maintain. For example if you want to have amount with cents/paisa like 12.34, you would set this to 2.
+##Numeric data type##
+|=======
+|Attribute name|Required?|Description
+|minValue|no|minimum integer value, ignoring fractions
+|maxValue|no|maximum integral value ignoring fractions
+|nbrFractionDigits|no|0 means this is integral. Number of decimal places to maintain. For example if you want to have amount with cents/paisa like 12.34, you would set this to 2.
 
 Date data type
 Attribute name
