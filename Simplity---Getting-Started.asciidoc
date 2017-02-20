@@ -20,7 +20,6 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
-
         ==> For authentication 
 
         <servlet>
