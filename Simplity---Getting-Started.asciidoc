@@ -52,7 +52,7 @@
 	    <url-pattern>*._f</url-pattern>
         </servlet-mapping>
 
-     * Configure pom.xml as follows to access the kernel in application.
+    * Configure pom.xml as follows to access the kernel in application.
 
        <dependency>
           <groupId>org.simplity</groupId>
@@ -73,7 +73,7 @@
               xmlns="http://www.simplity.org/schema"   
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">        
           </application>
-     NOTE: applicationId should be a unique name for the application.
+    # NOTE: applicationId should be a unique name for the application.
 4. Creating the client.
    * Create helloWorld.html with the following content
 
