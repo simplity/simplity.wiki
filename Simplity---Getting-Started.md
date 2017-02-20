@@ -7,7 +7,7 @@
 
 
 
-   `<servlet>`  
+   `  
         <servlet>
             <servlet-name>SimplityStartup</servlet-name>
             <servlet-class>org.simplity.http.Startup</servlet-class>
@@ -21,6 +21,7 @@
              <servlet-name>s</servlet-name>
              <url-pattern>*._s</url-pattern>
          </servlet-mapping>
+    `
 
 * Other servlet-mappings are
     ==> For authentication 
