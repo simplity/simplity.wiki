@@ -4,69 +4,31 @@ Application is configured by setting parameters in application.xml. By default t
 |Attribute name|Required?|Description
 |applicationId|yes|Unique name within a corporate infrastructure. We do not use it directly anywhere by default, but it should be useful if you have to get privileges to access corporate infrastructure like SSO. 
 |sendTraceToClient|no|Simplity produces a simple trace of what happened during a service execution. This is logged using the logging infrastructure you choose, or onto the console of the server/log File by default. During development, it is quite handy for the developer to get them on to the client as well. For security reasons, you must set this to false in production.
-|=======
-
-
- 
-cacheComponents
-no
-One of the considerations of software development is the time and effort required for test-fix cycles. When you use Simplity, most of the functionality is delivered with components that are not java programs. They are xml files. This provides us with an opportunity to do end-to-end test-fix cycles without a re-build and restart, so long as the changes are to the xml files. However, we can avoid the over-head of repeated loading of these files in production by caching them on a need basis. If you set this attribute to true, xml files are loaded on a need basis, but once loaded, they are cached for repeated use.
-dbVendor
-no
-Required if data base is used in the application. oracle,  mssql, postgre and mysql and h2 are supported readily. Simplity has a fairly compact set of modular routines that wrap and hide jdbc driver from general use. With this approach, it is fairly easy to add support for other vendors on a need basis.
-connectionString
-no
-Not recommended. Better to use dataSource. Could be quite helpful during development. Traditional connection string to connect to the rdbms using jdbc. To be used with dbDriverClassName
-dbDriverClassName
-no
-As per jdbc specification for the driver when connection string is used.
-dataSourceName
-no
-Preferred method to connect to the data base. This is the JNDI look-up for the class you have written for database crendentials.
-loginServiceName
-no
-This designated service is executed as a login-service, or after a login, depending on your infra-structure development.  Login service can have two purposes:
+|cacheComponents|no|One of the considerations of software development is the time and effort required for test-fix cycles. When you use Simplity, most of the functionality is delivered with components that are not java programs. They are xml files. This provides us with an opportunity to do end-to-end test-fix cycles without a re-build and restart, so long as the changes are to the xml files. However, we can avoid the over-head of repeated loading of these files in production by caching them on a need basis. If you set this attribute to true, xml files are loaded on a need basis, but once loaded, they are cached for repeated use.
+|dbVendor|no|Required if data base is used in the application. oracle,  mssql, postgre and mysql and h2 are supported readily. Simplity has a fairly compact set of modular routines that wrap and hide jdbc driver from general use. With this approach, it is fairly easy to add support for other vendors on a need basis.
+|connectionString|no|Not recommended. Better to use dataSource. Could be quite helpful during development. Traditional connection string to connect to the rdbms using jdbc. To be used with dbDriverClassName
+|dbDriverClassName|no|As per jdbc specification for the driver when connection string is used.
+|dataSourceName|no|Preferred method to connect to the data base. This is the JNDI look-up for the class you have written for database crendentials.
+|loginServiceName|no|This designated service is executed as a login-service, or after a login, depending on your infra-structure development.  Login service can have two purposes:
 
 1. Authentication : this service may take login credentials from a client and authenticate. If the site uses SSO cookie, this service may validate the SSO cookie and get the login credential from central system.
 
 2. Getting session/global parameters: Most practical applications use some attributes (like roles, privileges and preferences) of the logged in user across services. Login service may fetch these attributes and set them as session parameters. Simplity provides a simple way to set these attributes, and automatically makes them available to all services, as if they are part of the input that is sent from client.
 
 Simplity uses an internal dummy logic as a default that clears the login id without any verification.
-logoutServiceName
-no
-If specified, this service is invoked when the client explicitly requests a logout as well as when there is a session expiry.
-userIdIsNumber
-no
-Simplity operates in a client-session, and every client session is associated with a userId. This, by default is assumed to be a text field. Use this attribute to change that to a number. Of course we do not provide flexibility to have a Date or Boolean as data type of userId :)
-autoLoginUserId
-no
-A convenient way to start development quickly before an elaborate security arrangement is made. Ensure that this value is a number ifyou have setuserIdIsNumber=”true”. Once you set this attribute, Simplity automatically creates a session for this userId, and all service requests are executed with this userId as the requester.
+|logoutServiceName|no|If specified, this service is invoked when the client explicitly requests a logout as well as when there is a session expiry.
+|userIdIsNumber|no|Simplity operates in a client-session, and every client session is associated with a userId. This, by default is assumed to be a text field. Use this attribute to change that to a number. Of course we do not provide flexibility to have a Date or Boolean as data type of userId :)
+|autoLoginUserId|no|A convenient way to start development quickly before an elaborate security arrangement is made. Ensure that this value is a number ifyou have setuserIdIsNumber=”true”. Once you set this attribute, Simplity automatically creates a session for this userId, and all service requests are executed with this userId as the requester.
 
 Note that the designated loginService is invoked with this userId whiel trying an aut-login. Either you do not designate any service, or ensure that the designated service expects no credentials to clear this login.
-httpCacheManager
-no
-Do you want to cache service responses at the http(web) tier? We have provided an example named org.simplity.http.SimpleCacheManager. You may use that, or write your own on similar lines. It has to implement HttpCacheManager interface. Provide fully qualified class name of the manager here.
-serviceCacheManager
-no
-Do you want to cache service responses at the service(app) tier? This is similar to httpCacheManager, except that http session is not available for your class, and hence has to implement ServiceCacheManager interface. Provide fully qualified class name of the manager here.
-exceptionListener
-no
-Any inconsistency in the application design, for example using a dataType that is not designed, results in an ApplicationException. This is caught at the highest level. Typically such an exception requires technical team’s intervention. You may want to pipe this to any corporate level exception handling with this application.
-logSqls
-
-During development, it would be quite helpful for developers to see the exact sqls that are run by jdbc driver. However, the corporate may have some security restriction and suppress these during production. Set this attribute to true to log the actual sqls.
-accessController
-no
-plugin that can be used to implement user-id specific access control to services. By default Simplity allows access to all services to any  logged-in users. It is upto the service designer to deny it. However, if access control is to be implemented outside of a service design, then you can write a plugin that implements AccessController interface and specify the class name in this attribute. Access control is consulted by service-agent before invoking a service for a userId.
-schemaDetails
-no
-Use this facility if your application needs to work with more than one schema. Main login credentials that is specified using connectionString  ordataSource is used by default. Other schemas are to be specified in the section. A service can specify schema name to be used instead of the default one, and simplity takes care of changing the schema for that service. Of course the schema should be from the list specified here.
-attachmentAssistant
-no
-Simplity provides plugin for saving and retrieving attachments (files) as an alternative to saving them as part of an rdbms row. Corporates may have central infrastructure, in which case you write your class that implements AttachmentAssistant interface. Leave this null if you can get away with the default plugin available (that requires setting attachmentsFolderPath attribute.
-attachmentsFolderPath
-no
-A simple approach to save attachments is to use a folder for the same. We provide a ready plugin in case this approach is suitable for you. Just specify a folder that is accessible to web tier as well as app tier, and Simplity manages the rest. 
+|httpCacheManager|no|Do you want to cache service responses at the http(web) tier? We have provided an example named org.simplity.http.SimpleCacheManager. You may use that, or write your own on similar lines. It has to implement HttpCacheManager interface. Provide fully qualified class name of the manager here.
+|serviceCacheManager|no|Do you want to cache service responses at the service(app) tier? This is similar to httpCacheManager, except that http session is not available for your class, and hence has to implement ServiceCacheManager interface. Provide fully qualified class name of the manager here.
+|exceptionListener|no|Any inconsistency in the application design, for example using a dataType that is not designed, results in an ApplicationException. This is caught at the highest level. Typically such an exception requires technical team’s intervention. You may want to pipe this to any corporate level exception handling with this application.
+|logSqls|no|During development, it would be quite helpful for developers to see the exact sqls that are run by jdbc driver. However, the corporate may have some security restriction and suppress these during production. Set this attribute to true to log the actual sqls.
+|accessController|no|plugin that can be used to implement user-id specific access control to services. By default Simplity allows access to all services to any  logged-in users. It is upto the service designer to deny it. However, if access control is to be implemented outside of a service design, then you can write a plugin that implements AccessController interface and specify the class name in this attribute. Access control is consulted by service-agent before invoking a service for a userId.
+|schemaDetails|no|Use this facility if your application needs to work with more than one schema. Main login credentials that is specified using connectionString  ordataSource is used by default. Other schemas are to be specified in the section. A service can specify schema name to be used instead of the default one, and simplity takes care of changing the schema for that service. Of course the schema should be from the list specified here.
+|attachmentAssistant|no|Simplity provides plugin for saving and retrieving attachments (files) as an alternative to saving them as part of an rdbms row. Corporates may have central infrastructure, in which case you write your class that implements AttachmentAssistant interface. Leave this null if you can get away with the default plugin available (that requires setting attachmentsFolderPath attribute.
+|attachmentsFolderPath|no|A simple approach to save attachments is to use a folder for the same. We provide a ready plugin in case this approach is suitable for you. Just specify a folder that is accessible to web tier as well as app tier, and Simplity manages the rest. 
 
 Deploying the Application
 Simplity based application can be hosted in a variety of ways, because the application by itself assumes no infrastructure except a JVM. Service request can be routed through Agents. HttpAgent is one such agent. It is designed to be called from a servlet.  We provide a sample servlet called Serve that assumes that security is handled by other means. Similarly we provide DefaultLogin and defaultLogout  servlets.
