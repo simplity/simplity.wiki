@@ -20,7 +20,7 @@
          </servlet-mapping>
 
     * Other servlet-mappings are
-        ==> For authentication 
+       * ==> For authentication 
 
         <servlet>
     	    <servlet-name>i</servlet-name>
@@ -38,8 +38,7 @@
 	    <servlet-name>o</servlet-name>
 	    <url-pattern>*._o</url-pattern>
         </servlet-mapping>
-
-        ==> For file upload/download
+        *=> For file upload/download
 
         <servlet>
 	    <servlet-name>f</servlet-name>
@@ -51,11 +50,12 @@
         </servlet-mapping>
 
 * Configure pom.xml as follows to access the kernel in application.
-<dependency>
-      <groupId>org.simplity</groupId>
-<artifactId>kernel</artifactId>
-<version>x.x.x</version>
-</dependency>
+
+       <dependency>
+          <groupId>org.simplity</groupId>
+          <artifactId>kernel</artifactId>
+          <version>x.x.x</version>
+       </dependency>
 NOTE: Version no. should be the version of kernel in your local repo
 * Please make sure that folder structure under WEB-INF should be as follows.
 
