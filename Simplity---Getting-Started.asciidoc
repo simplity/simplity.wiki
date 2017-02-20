@@ -123,14 +123,13 @@
         <inputFields>
     </inputData>
 	
-         NOTE: inputField names should be the key names of JSON data which is sent from client.
+NOTE: inputField names should be the key names of JSON data which is sent from client.
 Now run the application and observe the output in browser console.
 
 ** DB Related Transactions: **
     * DB Configuration
         o Configure DB details in application.xml as follows
-
-        *Connection string details
+        * Connection string details
 
         dbVendor="h2"
         dbDriverClassName="org.h2.Driver"
@@ -139,7 +138,7 @@ Now run the application and observe the output in browser console.
       
        Or
 
-        *JNDI details
+        * JNDI details
 
         dbVendor="h2"
         dataSourceName="java:comp/env/jdbc/nomination"
@@ -185,17 +184,16 @@ NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplit
 
 ** Utilities:**
 * XML Template proposals
-o Copy schema folder of Simplity to WEB-INF folder.
-o Schema has the grammar that will guide us in creating the components.
-o Add the two .xsd files as reference using
+    *Copy schema folder of Simplity to WEB-INF folder.
+    *Schema has the grammar that will guide us in creating the components.
+    *Add the two .xsd files as reference using
 
 windows -> preference -> xml -> xml-catalog -> user specified entries
-
-Creating Simplity application using archetype:
-* Install the simplity archetype-partial at https://github.com/simplity/simplity in your local repo.
-* Create a sample maven web application in eclipse.
-* Right click on your application --> run as --> maven build 
-* In Goals provide the archetype info as below
+** Creating Simplity application using archetype:**
+    * Install the simplity archetype-partial at https://github.com/simplity/simplity in your local repo.
+    * Create a sample maven web application in eclipse.
+    * Right click on your application --> run as --> maven build 
+    * In Goals provide the archetype info as below
 
 archetype:generate 
 -DinteractiveMode=false 
@@ -208,7 +206,6 @@ archetype:generate
 -Dpackage=<package name you want to create in your project>
 
 
-* Apply and run the configuration to generate the simplity folder structure in your application from archetype.
-
+    * Apply and run the configuration to generate the simplity folder structure in your application from archetype.
 
 
