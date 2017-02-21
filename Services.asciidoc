@@ -5,59 +5,59 @@ This document provides a complete list of features. Features are structured with
 2. User defined service: A service can be completely managed by a custom code.  className=”fullyQualifiedName” is to be used for this. This class must implement org.simplity.service.ServiceInterface.  Once this is specified, other attributes are all ignored. (except of course the name and moduleName attribute)
 3. RDBMS access and transaction management:  A data base connection of the right type is made available to the service and commit/rollback is handled by Simplity.
     a. dbAccessType attribute is used to declare the type of db-access. “none”, “readWrite”, “readOnly” and “autoCommit” are the valid values.
-        i. If dbAccessType is ‘readWrite” then a transaction is initiated before the actions of the service are called. This is committed if and only if the service exits normally, and the service context has no errors in them. Else the transaction is rolled-back. A service is modeled as a single RDBMS transaction by default.
-       ii. Connection object is made available to custom java action. However, the custom code should not alter the transaction (no commit/rollback/begin etc..) This is to stick to the underlying principle that one service is one rdbms transaction. However, in case of a specific requirement, use code can get another connection and do the needful.
+        i) If dbAccessType is ‘readWrite” then a transaction is initiated before the actions of the service are called. This is committed if and only if the service exits normally, and the service context has no errors in them. Else the transaction is rolled-back. A service is modeled as a single RDBMS transaction by default.
+       ii) Connection object is made available to custom java action. However, the custom code should not alter the transaction (no commit/rollback/begin etc..) This is to stick to the underlying principle that one service is one rdbms transaction. However, in case of a specific requirement, use code can get another connection and do the needful.
     b. Connection details are configured at the application level
-       i. connectionString, dbDriver and dbDriverClassName attributes in application.xml can be used.
-       ii. It is a better practice to use dbVendor and dataSourceName attributes instead of connection string. It provides more flexibility to database administrator. 
-c. Uunderlying RDBMS associates a default schema for a given credential. This is the schema that is used by all services by default. However, if the project need to use more than one schema:
-       i. Additional schemas and the required credentials can be given in application.xml using schemaDetails elements.
-       ii. A service can choose one of these alternative schemas. Simplity creates connection using this schema.
-       iii. It is not advisable for a service to have more than one RDBMS transaction boundaries. However, in case it is required, and the different transactions happen to be with different schema, a user code has the flexibility to do so.
+       i) connectionString, dbDriver and dbDriverClassName attributes in application.xml can be used.
+       ii) It is a better practice to use dbVendor and dataSourceName attributes instead of connection string. It provides more flexibility to database administrator. 
+c. Underlying RDBMS associates a default schema for a given credential. This is the schema that is used by all services by default. However, if the project need to use more than one schema:
+       i) Additional schemas and the required credentials can be given in application.xml using schemaDetails elements.
+       ii) A service can choose one of these alternative schemas. Simplity creates connection using this schema.
+       iii) It is not advisable for a service to have more than one RDBMS transaction boundaries. However, in case it is required, and the different transactions happen to be with different schema, a user code has the flexibility to do so.
 4. Input Data Specification : Expected input for a service can be specified. Simplity parses request data for these input and invokes the requested service only if the input data passes all validations. In case of any validation error, a response is sent back to client with appropriate messages. 
 a. Input may contain fields. These are extracted into the fields collection in service context.
-       i. Field is identified by a name. name is to be unique for a service. However, it may be the same as column name of any other list/table data.
-       ii. Field must be associated with a pre-defined dataType. Value of the field as received from client is validated using the dataType specification.
-       iii. A default value may be specified for a field. This value is deemed to have been supplied by client if it is missing or is empty.
-       iv. Field may be marked as mandatory.(isRequired=”true”) Validation error is raised if user does not supply a value for a field marked as mandatory. Empty text field is deemed to be not-specified.
-b. Input may contain records. A record may be used to get fields or a list/table of rows.
-i. If sheetName is specified, then input is expected in array. Else fields are expected as attributes. Accordingly, data is parsed into fields, or into a data sheet. 
-ii. In case input is expected as a single row in a sheet, but you want it to be extracted into fields collection, then extractIntoFields may be set to true. Additional rows, if any, are ignored.
-iii. If array is not received as per sheetName, and minRows is not set to more than one, then we try and extract fields instead of sheet. That is, we assume as if sheetName is not specified.
-iv. A record specification is mandatory to specify the fields/columns in an array to be extracted into a data sheet.
-v. Record is used with  specific purpose. “read”, “filter”, “save” and “subset” are possible values.
-* “read”  means it is meant to read this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored.
-* “ filter” means the fields in this record are used to specify filtering criterion to get a subset of rows .
-** Each field is assumed to be optional. 
-** Field value is validated for the value-type (like numeric/date etc.) but dataType specification is not used for validation. For example a dataType may have min-length of 5, but as filter field we accept even if only one character is specified. 
-** Each field may optionally have an associated condition named as fieldNameOperator. For example if fieldName=”cusomerName” then customerNameOperator. If this is missing, a value of ‘=’ is assumed.
-*** ‘=’ means exact match. 
-*** ‘!=’ means should not match.
-*** ‘<’ means less than. Valid only for numeric and date fields.
-*** ‘>’ means greater than. Valid for numeric and date fields.
-*** ‘<=’ means less than or equal. Valid for numeric and date fields.
-*** ‘>=’ means greater than or equal. Valid for numeric and date fields.
-*** ‘><’ means value is to be a range(inclusive). fieldValue is from-value. fieldNameTo is the name field. For example amount=”10” amountOperator=”><” amountTo=”20” will match rows with amount fild between 10 and 20 (inclusive)
-*** ‘~’ means containing this text anywhere
-*** ‘^’ means field that starts with this text
-*** ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green.
-4.2.5.3. “save” means this is used for add/modify operation. In addition to fields in the record, a special field named as _saveAction may be sent by client with one of the following values.
-4.2.5.3.1. “add” means the row is to be added. 
-4.2.5.3.2. “modify” means the row is to be modified with the new values.
-4.2.5.3.3. “delete” means the row is to be deleted.
-4.2.5.3.4. “save” means the row is added if primary key is missing, else is used to modify the row with the specified primary key.
-4.2.5.3.5. Default is “save”
-4.2.5.4. “subset” means this is a special update operation where only the fields that are received are updated into the db, and the rest are not touched. Primary key field is mandatory, and all other fields are optional.
-4.2.6. minRows can be specified.
-4.2.7. maxRows can be specified. Default is unlimited. It is generally a good idea to specify this to a practical limit. Say 1000 for an interactive client, and say 10,000 if this service is used by batch uploads.
-4.2.8. We accept hierarchical data from client, and convert them to individual data sheets. This feature is triggered by setting parentSheetName attribute. For example if sheetName of this record is “orders” and parentSheetName=”customers”, then each row in customers may an attribute named “orders” with an array of child rows for this sheet. 
-4.2.8.1. A single data sheet is created with all rows across all parent sheet rows.
-4.2.8.2. linkColumnInThisSheet specifies the field/column in this sheet  that has the value of the parent key. Value for this is picked up from the corresponding parent row. Name of that column in the parent row can be different and hence an attribute named linkColumnInParentSheet is to be used to specify that column name.
-4.2.9. Inter-field relationship as specified in fields of record are used for validating input. For example from-to field values.
-4.3. If a service has the same input requirement as another one, then we can refer to that service rather than copy-pasting. Use referredServiceForInput attribute to specify the qualified service name from which to clone the input specification.
-4.4. Input string(payload) need not be processed as input data. It may be just assigned to a field in the service context. This can be processed by any custom action. Use requestTextFieldName=”fieldName.”
-4.5. Fields that are actually tokens for attachments can be specified. Simplity uses their value to get the attachment in the temp area, push them to permanent storage, and replace the value of the field with the token/key to this permanent storage. 
-4.6. Columns in sheet may also be designated as attachment tokens.
+       i) Field is identified by a name. name is to be unique for a service. However, it may be the same as column name of any other list/table data.
+       ii) Field must be associated with a pre-defined dataType. Value of the field as received from client is validated using the dataType specification.
+       iii) A default value may be specified for a field. This value is deemed to have been supplied by client if it is missing or is empty.
+       iv) Field may be marked as mandatory.(isRequired=”true”) Validation error is raised if user does not supply a value for a field marked as mandatory. Empty text field is deemed to be not-specified.
+     b. Input may contain records. A record may be used to get fields or a list/table of rows.
+       i) If sheetName is specified, then input is expected in array. Else fields are expected as attributes. Accordingly, data is parsed into fields, or into a data sheet. 
+       ii) In case input is expected as a single row in a sheet, but you want it to be extracted into fields collection, then extractIntoFields may be set to true. Additional rows, if any, are ignored.
+       iii) If array is not received as per sheetName, and minRows is not set to more than one, then we try and extract fields instead of sheet. That is, we assume as if sheetName is not specified.
+       iv) A record specification is mandatory to specify the fields/columns in an array to be extracted into a data sheet.
+       v) Record is used with  specific purpose. “read”, “filter”, “save” and “subset” are possible values.
+            * “read”  means it is meant to read this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored.
+            * “ filter” means the fields in this record are used to specify filtering criterion to get a subset of rows .
+                ** Each field is assumed to be optional. 
+                ** Field value is validated for the value-type (like numeric/date etc.) but dataType specification is not used for validation. For example a dataType may have min-length of 5, but as filter field we accept even if only one character is specified. 
+                ** Each field may optionally have an associated condition named as fieldNameOperator. For example if fieldName=”cusomerName” then customerNameOperator. If this is missing, a value of ‘=’ is assumed.
+                *** ‘=’ means exact match. 
+                *** ‘!=’ means should not match.
+                *** ‘<’ means less than. Valid only for numeric and date fields.
+                *** ‘>’ means greater than. Valid for numeric and date fields.
+                *** ‘<=’ means less than or equal. Valid for numeric and date fields.
+                *** ‘>=’ means greater than or equal. Valid for numeric and date fields.
+                *** ‘><’ means value is to be a range(inclusive). fieldValue is from-value. fieldNameTo is the name field. For example amount=”10” amountOperator=”><” amountTo=”20” will match rows with amount fild between 10 and 20 (inclusive)
+                *** ‘~’ means containing this text anywhere
+                *** ‘^’ means field that starts with this text
+                *** ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green.
+            * “save” means this is used for add/modify operation. In addition to fields in the record, a special field named as _saveAction may be sent by client with one of the following values.
+                ** “add” means the row is to be added. 
+                ** “modify” means the row is to be modified with the new values.
+                ** “delete” means the row is to be deleted.
+                ** “save” means the row is added if primary key is missing, else is used to modify the row with the specified primary key.
+                ** Default is “save”
+            * “subset” means this is a special update operation where only the fields that are received are updated into the db, and the rest are not touched. Primary key field is mandatory, and all other fields are optional.
+        vi) minRows can be specified.
+        vii) maxRows can be specified. Default is unlimited. It is generally a good idea to specify this to a practical limit. Say 1000 for an interactive client, and say 10,000 if this service is used by batch uploads.
+        viii) We accept hierarchical data from client, and convert them to individual data sheets. This feature is triggered by setting parentSheetName attribute. For example if sheetName of this record is “orders” and parentSheetName=”customers”, then each row in customers may an attribute named “orders” with an array of child rows for this sheet. 
+           * A single data sheet is created with all rows across all parent sheet rows.
+           * linkColumnInThisSheet specifies the field/column in this sheet  that has the value of the parent key. Value for this is picked up from the corresponding parent row. Name of that column in the parent row can be different and hence an attribute named linkColumnInParentSheet is to be used to specify that column name.
+        ix) Inter-field relationship as specified in fields of record are used for validating input. For example from-to field values.
+    c. If a service has the same input requirement as another one, then we can refer to that service rather than copy-pasting. Use referredServiceForInput attribute to specify the qualified service name from which to clone the input specification.
+    d. Input string(payload) need not be processed as input data. It may be just assigned to a field in the service context. This can be processed by any custom action. Use requestTextFieldName=”fieldName.”
+    e. Fields that are actually tokens for attachments can be specified. Simplity uses their value to get the attachment in the temp area, push them to permanent storage, and replace the value of the field with the token/key to this permanent storage. 
+    f. Columns in sheet may also be designated as attachment tokens.
 
 5. Output Data Specification : Data to be included in the response can be specified. Response is prepared based on this specification and the data available in the service context. Output data are not subject to validation, as it is pretty much part of the service implementation to ensure that the service context contains right values for output specification. 
 5.1. Fields as name-value pairs can be put into response by specifying a comma separated list of field names. If a field is not present in the service context, it is not added to response. 
