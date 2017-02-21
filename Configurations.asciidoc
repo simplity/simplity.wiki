@@ -220,13 +220,11 @@ Fields make up a record.
 |messageName|no|Name of message component to be used in case this field fails validation.
 |======
 
-
 **Service **
 In Service Oriented Architecture (SOA) it is all about services. In this approach, server is viewed as a logical entity that can respond to all the published services.  
 Most of the services in Simplity are configured ( or assembled ) using other  basic building blocks. A service may also be implemented by a Java code, but that is for special cases.
 A service is uniquely identified by clients with its published name. We recommend a qualified name of the form  module.serviceName. For large projects you may go in for module.subModule.serviceName etc..
 
-<diagram that shows service as input-specification , service-definition and output-specification.>
 
 **Simplity has several features that simplify designing transaction processing systems that use RDBMS as their data base.**
 
