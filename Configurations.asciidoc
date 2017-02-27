@@ -1,4 +1,4 @@
-[create an anchor](#anchors-in-markdown)
+:table-caption!:
 
 **Application Configuration**
 
