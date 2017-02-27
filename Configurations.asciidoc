@@ -197,16 +197,17 @@ Fields make up a record.
 |=======
 |Attribute name|Required?|Description
 |name|yes|Unique within a record. 
-|fieldType|no|data – holds data for this field
-*primaryKey – this is the primary for this record
-*parentKey – links to primary of parent record
-*foreignKey – links to primary key of a related record, (not the parent record)
-*createdTimeStamp – maintains time stamp when row is added. Simplity sets value to this field automatically if save action is executed using this record.
-*createdByUser – userId that created this row. Automatically populated during a save operation
-*modifiedByUser – user id that last modified this row. Automatically populated during a save operation
-*modifiedTimeStamp  – maintains time stamp when row is last modified. Simplity sets value this field automatically if save action is executed using this record. Also, value this field is used for checking concurrency during a modify action.
-*view – all fields in a view have this value.
-*temp – this field is not part of the table. Default for all fields in a dataStructure
+|fieldType|no|data 
+     * holds data for this field
+    *primaryKey – this is the primary for this record
+    *parentKey – links to primary of parent record
+    *foreignKey – links to primary key of a related record, (not the parent record)
+    *createdTimeStamp – maintains time stamp when row is added. Simplity sets value to this field automatically if save action is executed using this record.
+    *createdByUser – userId that created this row. Automatically populated during a save operation
+    *modifiedByUser – user id that last modified this row. Automatically populated during a save operation
+    *modifiedTimeStamp  – maintains time stamp when row is last modified. Simplity sets value this field automatically if save action is executed using this record. Also, value this field is used for checking concurrency during a modify action.
+    *view – all fields in a view have this value.
+    *temp – this field is not part of the table. Default for all fields in a dataStructure
 |dataType|yes|One of the declared data types.
 |columnName|no|Name of the database column. Defaults to name.
 |isNullable|no|Is this a nullable column in the database.
