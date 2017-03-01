@@ -2,14 +2,14 @@
 - <<Deploying the Application>>
 - <<Message>>
 - <<Data Type>>
-* <<<Text data type>>>
-* <<<Numeric data type>>>
-* <<<Date data type>>>
-* <<<Boolean data type>>>
+* <<Text data type>>
+* <<Numeric data type>>
+* <<Date data type>>
+* <<Boolean data type>>
 - <<SQL>>
-* <<<SQL Parameter>>
+* <<SQL Parameter>>
 - <<Stored Procedure>>
-* <<<Procedure Parameter>>>
+* <<Procedure Parameter>>
 - <<Record>>
  
 == Application Configuration ==
