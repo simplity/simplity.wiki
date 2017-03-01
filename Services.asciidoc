@@ -1,8 +1,23 @@
-**Service Feature List**
+- <<Service Feature List>>
+* <<Service Organization>>
+* <<RDBMS access and transaction management>>
+* <<Input Data Specification>>
+- <<Input Data Specification>>
+- <<Output Data Specification>>
+- <<Security>>
+- <<Logging>>
+- <<Debugging>>
+- <<I18N>>
+- <<Hosting the Application>>
+
+== Service Feature List ==
 This document provides a complete list of features. Features are structured with numbering than be used for organizing tests. We intend to provide link back to these numbers in test plans.
 
+=== Service Organization ===
 1. Service definitions can be organized into modules. This is for convenience. moduleName attribute is of the form a.b.c etc.. Naming and storage follow the Java package and class convention. That is, the .xml file must be stored in the folder structure that mimics the module name. Service names within a module are to be unique but different services across modules may have the same name. A fully qualified service name is to be used to refer to a service. E.g. moduleName=”inv.stock” name=”issueMaterial”. File named issueMaterial.xml is expected in sub-folder /inv/stock/. This service is to be referred as “inv.stock.issueMaterial”
 2. User defined service: A service can be completely managed by a custom code.  className=”fullyQualifiedName” is to be used for this. This class must implement org.simplity.service.ServiceInterface.  Once this is specified, other attributes are all ignored. (except of course the name and moduleName attribute)
+
+=== RDBMS access and transaction management ===
 3. RDBMS access and transaction management:  A data base connection of the right type is made available to the service and commit/rollback is handled by Simplity.
     a. dbAccessType attribute is used to declare the type of db-access. “none”, “readWrite”, “readOnly” and “autoCommit” are the valid values.
         i) If dbAccessType is ‘readWrite” then a transaction is initiated before the actions of the service are called. This is committed if and only if the service exits normally, and the service context has no errors in them. Else the transaction is rolled-back. A service is modeled as a single RDBMS transaction by default.
@@ -14,6 +29,9 @@ c. Underlying RDBMS associates a default schema for a given credential. This is 
        i) Additional schemas and the required credentials can be given in application.xml using schemaDetails elements.
        ii) A service can choose one of these alternative schemas. Simplity creates connection using this schema.
        iii) It is not advisable for a service to have more than one RDBMS transaction boundaries. However, in case it is required, and the different transactions happen to be with different schema, a user code has the flexibility to do so.
+       
+=== Input Data Specification ===
+
 4. Input Data Specification : Expected input for a service can be specified. Simplity parses request data for these input and invokes the requested service only if the input data passes all validations. In case of any validation error, a response is sent back to client with appropriate messages. 
 a. Input may contain fields. These are extracted into the fields collection in service context.
        i) Field is identified by a name. name is to be unique for a service. However, it may be the same as column name of any other list/table data.
@@ -58,6 +76,8 @@ a. Input may contain fields. These are extracted into the fields collection in s
     d. Input string(payload) need not be processed as input data. It may be just assigned to a field in the service context. This can be processed by any custom action. Use requestTextFieldName=”fieldName.”
     e. Fields that are actually tokens for attachments can be specified. Simplity uses their value to get the attachment in the temp area, push them to permanent storage, and replace the value of the field with the token/key to this permanent storage. 
     f. Columns in sheet may also be designated as attachment tokens.
+
+=== Output Data Specification ===
 
 5. Output Data Specification : Data to be included in the response can be specified. Response is prepared based on this specification and the data available in the service context. Output data are not subject to validation, as it is pretty much part of the service implementation to ensure that the service context contains right values for output specification. 
     a. Fields as name-value pairs can be put into response by specifying a comma separated list of field names. If a field is not present in the service context, it is not added to response. 
@@ -161,7 +181,7 @@ a. Input may contain fields. These are extracted into the fields collection in s
     h. Application error is generated in case of any http related error during this communication.
     i. content type could be anything, but data extraction and formatting features are restricted to only to json and xml.
 
-**Security**
+=== Security ===
 Simplity considers three aspects while dealing with security.
 
 *Service level : Includes authorization and xxx-level for services for the logged-in user. For each service, the application has to decide whether the logged-in user is authorized to
@@ -182,7 +202,7 @@ For example, Simplity transmits all data as pure data to the client. Client-side
 Micro-services architecture enforced by Simplity on the application design and development ensures that the application inherently has no awareness about the deployment. Application is ALWAYS working inside a secure JVM. Simplity supplied “agent” is its only connection to the external world. This arrangement provides complete flexibility for Simplity to keep evolving along with the 	infrastructure layer.
 
 
-**Logging**
+== Logging ==
 Simplity uses a thread-centric logging mechanism for the application. That is, when a service is executed, Simplity provides a single log entry or that service execution. This log entry has the text emitted by the underlying components as they do their part of the job. So the log provides a simple and clean account of how the service started with input-data and ended in providing output data. We call this “service-log”.
 
 This mechanism should not be compared or confused with the general logging used by programming community. For example the way a programmer uses Log4J. That paradigm is class centric. Java code written for a Simplity application may continue to use such logging paradigms for their intended use.
@@ -192,21 +212,21 @@ Simplity allows you to decide where and how the service-log is to be written. By
 service-log is wrapped as an xml element with the log pushed as a CDATA section. If you need the log to be archived/organized in any other way, you may provide your wrapper using traceWrapper attribute of application.xml. 
 
 
-**Debugging**
+== Debugging ==
 How does a developer debug a service that is implemented in a .xml ? 
 Simplity provides a simple trace of what happened during the execution of a service. During development, this trace can also be rendered on the browser. This is quite helpful in figuring out what could be wrong with your service.
 If you need to debug the java-way, you may include Simplity sources in your project, and debug your service exactly the way you would with your own class. Refer to Service.java class. 
 
 However, our experience has been that the actions you write in a service are so simple and straightforward that you do not require a source level debugging. 
 
-**I18N**
+== I18N ==
 Simplity server deals with data and messages. Html pages or fragments are not designed at run time by Simplity. SImplity follows client-side-mvc pattern. Client-side components are all static, and may be statically generated and organized into appropriate folder structures. That is, the root folder may be selected based on the language for the app to be made available in different languages.
 * Content of data is assumed to be coming out of databases, and hence there is no ready feature for any translation. 
 * Date fields are always exchanged in yyyy-MM-dd format.
 * Date with time are always exchanged in UTC in yyyy-mm-ddTHH:MM:SS.fffZ format.
 * messages are returned with a default text in default language. They accompany message code and any run-time data used for formatting this message. Client-side component of Simplity can be configured to translate this message before transmitting back to client.
 
-**Hosting the Application**
+== Hosting the Application ==
 Application designers and developers are completely unaware of the deployment scenario. All the services are designed for a JVM to be run independent of others. This approach provides complete flexibility for deployment, thereby making it future-proof in terms of advancements in infrastructure like cloud, clustered servers, in memory db etc..
 
 Simplity provides configuration utilities and drivers at the application level to work with the available infrastructure.
