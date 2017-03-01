@@ -11,6 +11,45 @@
 - <<Stored Procedure>>
 * <<Procedure Parameter>>
 - <<Record>>
+- <<Field>>
+- <<Service>>
+- <<Service Context>>
+- <<Service Execution>>
+- <<Input Data>>
+* <<inputField>>
+* <<inputRecord>>
+- <<Output Data>>
+* <<outputRecord>>
+- <<Actions>>
+* <<Read Action>>
+* <<ReadWithSql Action>>
+* <<Filter Action>>
+* <<Save Action>>
+* <<ExecuteSql Action>>
+* <<ExecuteSp Action>>
+* <<KeyValueList  Action>>
+* <<ReadChildren  Action>>
+- <<Business Logic>>
+* <<LogicAction>>
+* <<ComplexLogicAction>>
+* <<AddMessage Action>>
+* <<AddColumn Action>>
+* <<CreateSheet Action>>
+* <<CopyRows Action>>
+* <<CopyUserId Action>>
+* <<JumpTo Action>>
+* <<Log Action>>
+* <<Loop Action>>
+* <<RenameSheet Action>>
+* <<RowExists Action>>
+* <<SetValue Action>>
+* <<SubService Action>>
+* <<Suggest Action>>
+- <<Client APIs>>
+* <<login>>
+* <<logout>>
+* <<getResponse>>
+
  
 == Application Configuration ==
 
@@ -236,7 +275,7 @@ Fields make up a record.
 |messageName|no|Name of message component to be used in case this field fails validation.
 |======
 
-**Service **
+== Service ==
 In Service Oriented Architecture (SOA) it is all about services. In this approach, server is viewed as a logical entity that can respond to all the published services.  
 Most of the services in Simplity are configured ( or assembled ) using other  basic building blocks. A service may also be implemented by a Java code, but that is for special cases.
 A service is uniquely identified by clients with its published name. We recommend a qualified name of the form  module.serviceName. For large projects you may go in for module.subModule.serviceName etc..
@@ -244,7 +283,7 @@ A service is uniquely identified by clients with its published name. We recommen
 
 **Simplity has several features that simplify designing transaction processing systems that use RDBMS as their data base.**
 
-**Service Context**
+== Service Context ==
 
 Service context has the following attributes.
 * userId â€“ This is the value that identifies the logged-in user for whom this service is being executed. In case the data base tables have special columns like createdBy and modifiedBy, this is the value that would be pushed such columns. Also, actions may use this value to check for user privileges. This is a read-only field, and can be copied to any field using CopyUserId Action.
@@ -253,7 +292,7 @@ Service context has the following attributes.
 * data sheets â€“ Collection of tabular data identified by sheet name. Each row of the sheet has the same number of cells, one for each column. Several actions use sheets as inputs and create new sheets. You may manipulate a sheet using actions like AddColulumn, CopyRows, RenameSheet etc. Data sheets can be created and manipulated in your Java code with a rich set of APIs exposed by the DataSheet interface as well as Fields interface.
 * custom objects â€“ Collection of any Object, indexed by unique name. Accessible to your java code, and can be used to pass parameters across logic actions. Note that you should always try to use the standard fields and data sheets as far as possible, and resort to custom object only as a last resort. all the data and messages during the course of a service execution. Data includes fields and data sheets. Service context also has provisions to carry any arbitrary object that can be exchanged between logic actions.
 
-**Service Execution**
+== Service Execution ==
 
 * A service context is created for this service with the userId for the logged-in user.
 * Input data is parsed as per input specification into the service context.  If there are any errors, service returns the error message(s) as response.
@@ -294,7 +333,7 @@ Service has the following attributes
 Though this is very similar to caching for a value of a field, the caching strategy could be different because of user-sessions. â€œ_userId,fieldName,field2,..â€� â€“ combination of above two cases. That is, this is to be cached per user, but also based on values of one or more field values.
 
 
-**Input Data**
+== Input Data ==
 Input specification determines the input data that the client need to provide for this service.  
 |=======
 |Attribute name|Required?|Description
@@ -305,7 +344,7 @@ Input specification determines the input data that the client need to provide fo
 |=======
 
 
-**inputField**
+=== inputField ===
 
 |=======
 |Attribute name|Required?|Description
@@ -315,7 +354,7 @@ Input specification determines the input data that the client need to provide fo
 |defaultValue|no|in case you want to use a default value for a field that is required. Note that this value has no effect if the field is marked as optional.
 |=======
 
-**inputRecord **
+=== inputRecord ===
 You use an input record to use a record that you have already defined. You have to use a record if you are expecting an array of data â€“ either an array of primitive data, or a table of data (that is, array of records/data-structure)
 |=======
 |Attribute name|Required?|Description
@@ -335,7 +374,7 @@ You use an input record to use a record that you have already defined. You have 
 |linkColumnInParentSheet|no|Required if parentSheetName is specified. Name of the column in the parent sheet that has the key value.
 |=======
 
-**Output Data**
+== Output Data ==
 Output specification determines the data to be sent to client as a response to this service request. You may specify fields, sheet, or hierarchical data as output.
 Output specification is used only when the service succeeds. Hence we assume that the service context has all the right data to be sent to the client. We do not carry out any validation. 
 |=======
@@ -348,7 +387,7 @@ Output specification is used only when the service succeeds. Hence we assume tha
 |=======
 
 
-**outputRecord**
+=== outputRecord ===
 Use a record to specify fields, sheet or hierarchical data.
 |=======
 |Attribute name|Required?|Description
@@ -359,7 +398,7 @@ Use a record to specify fields, sheet or hierarchical data.
 |linkColumnInParentSheet|no|Required if parentSheetName is specified. Name of the column in the parent sheet that has the key value.
 |=======
 
-**Actions**
+== Actions == 
 
 When you design a service, obviously you have to do something other than receiving data from client and sending data to client.  Theoretically, an empty service just copies output from input.  Actions implement the logic/design of your service.
 Each action does a part of the over-all work. As far as possible, actions are to be designed independent of other actions in the service, just as a service is designed independent of other services in an application. That means, each action may expect some input data in the service context, then do its part of the job, and write some data back into the service context.
@@ -375,7 +414,7 @@ We assign a default name to every action for our convenience and hence you may f
 |executeIfNoRowsInSheet|no|Complement of the above. Action is executed if sheet is not found, or there are no rows in the sheet.
 |=======
 
-**RDBMS based Actions**
+== RDBMS based Actions == 
 
 Dealing with data base is the core of any transaction processing system. We have designed a set of actions to help you in that. They have the following common attributes (in addition to all the common attributes of action)
 |=======
@@ -391,7 +430,7 @@ Important to remember that the service will ultimately result in â€œfailure�
 
 **Now let us understand RDBMS based actions first.**
 
-**Read Action**
+=== Read Action ===
 
 Read a row from the underlying table/view based on the primary key value. Columns from this row are set as field values in the service context. Rows from one r more child-tables can also be read as part of this action. This is a handy-feature when you have header and details design. Like when you read on order, you may want to read all its lines.
 |=======
@@ -406,7 +445,7 @@ This feature is feasible only if the child record definition takes care of speci
 If you have a service with just one read action, then you do not have to actually write such a service. Auto service (on-the-fly-service) feature allows a special service name get_recordName to be used as if you have written a service with a read action using that record. Child records are read based on settings in record specification.
 |=======
 
-**ReadWithSql Action**
+=== ReadWithSql Action ===
 
 Use a sql to read data rows. Refer to sql definition as a building block for details. Rows from one or more child-tables can also be read as part of this action.
 |=======
@@ -417,7 +456,7 @@ Use a sql to read data rows. Refer to sql definition as a building block for det
 |childRecords|no|refer to read action.
 |=======
 
-**Filter Action**
+=== Filter Action ===
 
 Read rows from the underlying table/view based on the filtering criteria. Rows from one or more child-tables can also be read as part of this action.
 Auto-service is available with a service name pattern of filter_recordName.
@@ -430,7 +469,7 @@ Auto-service is available with a service name pattern of filter_recordName.
 |childRecords|no|A child record has recordName and sheetName as its attributes.  sheetName would default to the value determined based on record. A child record should have declared one of its columns as a parentField.
 |=======
 
-**Save Action**
+=== Save Action ===
 
 Add, update or delete rows of data based on specification in a record. While adding we handle primary key generation, as well as values for fields like createdBy, created at etc.. 
 Concurrency is an issue while updating a row. We handle it if you declare a time-stamp field in your record (fieldType=â€�modifiedTimeStampâ€� and set use useTimestampForConcurrency=â€�trueâ€�)
@@ -444,7 +483,7 @@ Auto service feature is available as save_recordName.
 |childRecords|no|You may save rows for one or more child tables as well using child records. If a parent row is added, then obviously all child rows are to be added. If the parent row is modified, you may either add/modify/delete child rows, or replace existing rows with new set of rows. This is possible if the child table is not referred by any other table. That is, primary key of the child table is not a foreign key in any other table. You indicate this design using replaceRows=â€�trueâ€�
 |=======
 
-**ExecuteSql Action**
+=== ExecuteSql Action ==
 
 If a save action is not convenient for you to design your data operation, you may design your own sql. Refer to sql component specification. Such a sql is executed as a prepared statement using this action.
 |=======
@@ -454,7 +493,7 @@ If a save action is not convenient for you to design your data operation, you ma
 |treatSqlErrorAsNoResult|no| At times, you may design an insert operation that will try to insert failing which you may want to update. In such cases, you may get a sql error on key-violation. By default we would raise an exception. You may alter this behavior with this keyword.
 |=======
 
-**ExecuteSp Action**
+=== ExecuteSp Action ===
 
 If your db operation is more complex, you may write a stored procedure and execute it using this action. Many applications are developed almost entirely in stored procedure on the server side. We recommend that you take a more practical approach and shift as much logic to application layer as possible. We encourage refactoring complex stored procedure into a set of service actions.
 |=======
@@ -466,7 +505,7 @@ If your db operation is more complex, you may write a stored procedure and execu
 |=======
 
 
-**KeyValueList  Action**
+=== KeyValueList  Action ===
 
 This action is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Auto-service feature is available with naming convention list_recordName. However this action is provided in case you want to send the list as part of another service.
 Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the  record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
@@ -477,7 +516,7 @@ Record must specify listFieldName to the column that is to be displayed by the c
 |=======
 
 
-**ReadChildren  Action**
+=== ReadChildren  Action ===
 
 Action that reads rows from one or more child records based on value of a parent key.  
 |=======
@@ -487,21 +526,21 @@ Action that reads rows from one or more child records based on value of a parent
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
 |=======
 
-**Business Logic**
+== Business Logic == 
 We recommend that the business logic be implemented using java code. A typical business logic should not be dependent on the actual rdbms operations, but should be based on data structure (that may well mimic tables in the rdbms). Such an approach separates database i/o operations from logic. A good business logic expects certain inputs in the service context. It carries out its logic and may
 * Raise error/warning/info messages
 * Calculate new data elements/rows that have to be saved back to the data base. This data is once again saved in the service context. (Actual rdbs operation would be carried out by subsequent actions)
 A java class that implements business logic should implement org.simplity.tp.LogicInterface. 
 While we recommend that the java class dealing with business logic should not do db i/o, there may be complex situations where the logic may have to be mixed with db i/o. For such cases, Simplity provides an interface named org.simplty.ComplexLogicInterface in which the code can access the current db connection using DbDriver.
 
-**LogicAction**
+=== LogicAction === 
 
 |=======
 |Attribute name|Required?|Description
 |className|yes|Fully qualified class name that implements org.simplity.tp.LogicInterface.
 |=======
 
-**ComplexLogicAction**
+=== ComplexLogicAction ===
 
 |=======
 |Attribute name|Required?|Description
@@ -510,7 +549,7 @@ While we recommend that the java class dealing with business logic should not do
 
 And then there are the other actions that help you in managing errandsâ€¦
 
-**AddMessage Action**
+=== AddMessage Action ===
 You may add a message to service context using this action.
 |=======
 |Attribute name|Required?|Description
@@ -519,7 +558,7 @@ You may add a message to service context using this action.
 |stopIfMessageTypeIsError|no| By default, we continue to execute the next action, even if the added message has a severity of error. Of course, the service is considered to have failed at the end if the context has at least one message with severity of error. If the execution has to stop immediately after adding this error message, here is the attribute for you.
 |=======
 
-**AddColumn Action**
+=== AddColumn Action ===
 
 Add a column to a data sheet.
 |=======
@@ -532,7 +571,7 @@ Add a column to a data sheet.
 |=======
 
 
-**CreateSheet Action**
+=== CreateSheet Action ===
 
 You can create a data sheet and add it to the service context. Data sheet has header row and zero or more data rows. Also, the data rows of a data sheet consistently have values for each column. That is each data row has exactly the same number of cells, and the data type of values of these cells are consistent for that column. 
 |=======
@@ -541,7 +580,7 @@ You can create a data sheet and add it to the service context. Data sheet has he
 |data|yes|semicolon separated list of rows, first row being the column names. Each row is a comma separated list of values. For example data=â€�col1,col2col3;v1,12,b1;v2,23,b2;v3,35673,bbbâ€�
 |=======
 
-**CopyRows Action**
+=== CopyRows Action ===
 
 Copy all rows from a data sheet to another compatible data sheet. Two data sheets are compatible if they have the same number of columns, and the value types are same. Note that the column names could be different but the value types must be same. Rows are appended.
 |=======
@@ -550,7 +589,7 @@ Copy all rows from a data sheet to another compatible data sheet. Two data sheet
 |toSheetName|yes|sheet name to copy to 
 |=======
 
-**CopyUserId Action**
+=== CopyUserId Action ===
 
 UserId is a sensitive field that has implication on privileges etc. You should avoid getting it from client. userId id saved in session on login, and is copied into the service context. You may want to copy this value into any other field you want to deal with. Use fieldname=â€�â€�yourFieldâ€� .
 |=======
@@ -558,7 +597,7 @@ UserId is a sensitive field that has implication on privileges etc. You should a
 |fieldname|yes|field name to which userId is to be copied to
 |=======
 
-**JumpTo Action**
+=== JumpTo Action ===
 
 Actions are executed in sequence by default. However, you may want to either stop or jump to a different action instead of proceeding to the next action.
 |=======
@@ -570,7 +609,7 @@ Actions are executed in sequence by default. However, you may want to either sto
 *_continue: this loop is stopped and the next loop starts
 |=======
 
-**Log Action**
+=== Log Action ===
 
 Log values of fields and sheets into trace at this point.
 |=======
@@ -578,7 +617,7 @@ Log values of fields and sheets into trace at this point.
 |names|yes|Comma separated list of names of fields or data sheets to be logged. Values of these fields and sheets are written to the trace.
 |=======
 
-**Loop Action**
+=== Loop Action ===
 
 |=======
 |Attribute |Required?|Description
@@ -586,7 +625,7 @@ Log values of fields and sheets into trace at this point.
 |actions|yes|actions that make up the body of this loop
 |=======
 
-**RenameSheet Action**
+=== RenameSheet Action ===
 
 Rename a data sheet in the context
 |=======
@@ -595,7 +634,7 @@ Rename a data sheet in the context
 |newSheetName|yes|new name for the sheet
 |=======
 
-**RowExists Action**
+=== RowExists Action ===
 
 Check whether a table/view has a row for a given key. You should provide a name for this action, so that the result of this action would be useful. For example if ationName=â€�checkCustomerâ€�, then you will have a field named  checkCustomerResult with a Boolean value in that.
 |=======
@@ -604,7 +643,7 @@ Check whether a table/view has a row for a given key. You should provide a name 
 |fieldName|no|defaults to key field name defined in the record. Field name in the context that has the value for the key field
 |=======
 
-**SetValue Action**
+=== SetValue Action ===
 
 Set value for a field in service context. Creates a new field or replaces value of an existing field.  This is useful if you:
 * Know the value of the field at design time. Say you want to set the value to zero. Use fieldValue=â€�0â€�.  Likewise you may set it to â€œtrueâ€�, â€œfalseâ€� for Boolean values, â€œ2016-04-23â€� for date and â€œabcdâ€� for a text field.
@@ -621,7 +660,7 @@ Set value for a field in service context. Creates a new field or replaces value 
 |expression|no|required if fieldValue is not specified. For example expression=â€�amoaunt â€“ dscountPercent * amount / 100â€�.
 |=======
 
-**SubService Action**
+=== SubService Action ===
 
 Invoke a service as an action. However, we do not use all aspects of service. For example,  when we define a service, we specify input and output.  These are not used when you invoke a service as a subservice action. Only the actions within the service are executed. Enclosing service should take care of input and output.  
 |=======
@@ -629,7 +668,7 @@ Invoke a service as an action. However, we do not use all aspects of service. Fo
 |serviceName|yes|fully qualified name of service.
 |=======
 
-**Suggest Action**
+=== Suggest Action ===
 
 Speciffically designed to provide suggested values for a google-suggest-like control on the client. Columns from matching rows are populated into the output sheet, based on a record definition.
 In a typical client design, it is quite likely that you have a service specifically to do just this one action. Keeping in our theme of avoiding boiler-plate ode, we provide a pseudo-service/auto-serice/on-the-fly-service for this.  A service named suggest_recordName can be used for this. 
@@ -642,21 +681,26 @@ By default we use â€œcontains anywhereâ€� for matching. However, you ma
 |outputSheetName|no|Defaults to sheet name associated with the record.
 |=======
 
-**Client APIs**
+== Client APIs ==
 
-**login(userId, password, successCallbackFn, errorCallbackfn);**
+=== login ===
+
+login(userId, password, successCallbackFn, errorCallbackfn);
 
 Use login function to login to Simplity application. Its use depends on the way you have set up your server deployment. 
 Simplity recommends that the authentication process be outside of the application. However, this API is provided if your application has to manage its own login. This API makes a call to your server applicationâ€™s designated login service.
 
-**Logout();**
+=== logout ===
+logout();
 
 It is a good practice to issue logout() either when the user chooses to do so, or when the  browser window is closed. This helps the server optimize its resource better.  
 Designated logout service on your server app is invoked with this call.
 
-**getResponse(serviceName, jsonText, successFuntion, errorFunction);**
+=== getResponse ===
 
-This is the main API that is used for invoking services on the server. This uses the URL â€œa._sâ€�. This url is mapped to the common servlet (default is org.simplity.http.Serve).
+getResponse(serviceName, jsonText, successFuntion, errorFunction);
+
+This is the main API that is used for invoking services on the server. This uses the URL a._s This url is mapped to the common servlet (default is org.simplity.http.Serve).
 *serviceName is the fully qualified service name like inv.getStokcDetails, or a valid record-based auto-service like filter_cust.customer.
 *jsonText is the data you want to send as input for this service. Probably the easiest way is to actually have the javascript object and use JSON.stringify(object) method. Standard object has fields as primitive attributes, and sheets as array attributes.
 {â€œa1â€�:â€�v1â€�, â€œa2â€�:20, â€œs1â€�:[{â€œaa1â€�:â€�vv1â€�â€¦},{â€¦.}â€¦], â€œs2â€�:[â€¦..]â€¦..}
