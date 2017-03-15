@@ -505,7 +505,6 @@ If your db operation is more complex, you may write a stored procedure and execu
 |outputSheetNames|no|It is possible for a stored procedure to return one or more result sets. If your stored procedure has such a design, then the sheet names can be over-ridden using a comma separated list. Sheet names generally default to the one derived from the record name.
 |=======
 
-
 === KeyValueList  Action ===
 
 This action is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Auto-service feature is available with naming convention list_recordName. However this action is provided in case you want to send the list as part of another service.
@@ -515,7 +514,6 @@ Record must specify listFieldName to the column that is to be displayed by the c
 |recordName|yes|Qualified name of record that represents the table/view. This record must have specified component.
 |outputSheetName|no|Defaults to sheet name for the record. List of values is returned in this sheet.
 |=======
-
 
 === ReadChildren  Action ===
 
