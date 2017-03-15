@@ -29,6 +29,7 @@
 * <<ExecuteSp Action>>
 * <<KeyValueList  Action>>
 * <<ReadChildren  Action>>
+* <<FileProcessor  Action>>
 - <<Business Logic>>
 * <<LogicAction>>
 * <<ComplexLogicAction>>
@@ -483,7 +484,7 @@ Auto service feature is available as save_recordName.
 |childRecords|no|You may save rows for one or more child tables as well using child records. If a parent row is added, then obviously all child rows are to be added. If the parent row is modified, you may either add/modify/delete child rows, or replace existing rows with new set of rows. This is possible if the child table is not referred by any other table. That is, primary key of the child table is not a foreign key in any other table. You indicate this design using replaceRows=â€�trueâ€�
 |=======
 
-=== ExecuteSql Action ==
+=== ExecuteSql Action ===
 
 If a save action is not convenient for you to design your data operation, you may design your own sql. Refer to sql component specification. Such a sql is executed as a prepared statement using this action.
 |=======
@@ -524,6 +525,28 @@ Action that reads rows from one or more child records based on value of a parent
 |recordName|yes|Qualified name of record that represents the table/view. This record must have specified component.
 |outputSheetName|no|Defaults to sheet name for the record. Rows are returned in this sheet.
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
+|=======
+
+=== FileProcessor  Action ===
+
+Action that access/modify a collection of files and programs.
+|=======
+|Attribute name|Required?|Description
+|inDataFormat|yes| Qualified format of data received in the file.Supported content are fixedWidth and commaSeparated.
+|inFolderName|yes |Name of the folder where the files are to be processed. use $fieldName to use a field in the service context, or 
+ @propertyName to get the property value from java context.
+|inFileNamePattern|yes|Pattern of file name.Remember that this is a regular expression and not wild-card. SO, not "*.txt" but ".*\\.txt".
+|inRecordName|yes|Qualified name of record that describes the contents of the file-
+ row.
+|conditionForOutput|no|Is there a possibility that you write a subset of records to output? If so, use this boolean expression. Output 
+ row is written only if the expression evaluates to true.
+|deleteInFileAfterProcessing|no|Should the input file be deleted after processing? Not relevant if rename option is 
+ used.
+|outDataFormat|no|if data has to be written out to a file, in what format do we write?Supported content are fixedWidth and commaSeparated.
+|outFolderName|no|Output folder to write out the outdata sheet.
+|outRecordName|no|Qualified name of record that describes the contents of the out file-
+ row.
+|renameInFileTo|no|After processing, should the in-file be renamed, so that it wouldn't be processed  again.
 |=======
 
 == Business Logic == 
