@@ -546,6 +546,10 @@ Action that access/modify a collection of files and programs.
  row.
 |renameInFileTo|no|After processing, should the in-file be renamed, so that it wouldn't be processed  again.
 |=======
+Elements available for FileProcessor are :
+1. actionOnInvalidInputRow - An action that is invoked if the input row fails data-type validation.
+2.actionOnErrorWhileProcessing - An action that is invoked if an error was flagged by the processing logic.
+
 
 == Business Logic == 
 We recommend that the business logic be implemented using java code. A typical business logic should not be dependent on the actual rdbms operations, but should be based on data structure (that may well mimic tables in the rdbms). Such an approach separates database i/o operations from logic. A good business logic expects certain inputs in the service context. It carries out its logic and may
