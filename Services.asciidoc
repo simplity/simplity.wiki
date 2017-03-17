@@ -1,7 +1,6 @@
 - <<Service Feature List>>
 * <<Service Organization>>
 * <<RDBMS access and transaction management>>
-* <<Input Data Specification>>
 - <<Input Data Specification>>
 - <<Output Data Specification>>
 - <<Security>>
