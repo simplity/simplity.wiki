@@ -1,10 +1,9 @@
-- <<Input Data Specification>>
 
-== Input Data Specification ==
-1. Input Data Specification : Expected input for a on-the-fly service can be specified. Simplity parses request data for these input and invokes the requested on-the-fly service only if the input data passes all naming convention and validations. In case of any validation error, a response is sent back to client with appropriate messages. 
+== On-the-fly Services ==
+Expected input for a on-the-fly service can be specified. Simplity parses request data for these input and invokes the requested on-the-fly service only if the input data passes all naming convention and validations. In case of any validation error, a response is sent back to client with appropriate messages.In case of success, on-the-fly service fetches the data from database depending upon the input given and sends it back to client.
+
 a. Input may contain records. A record may be used to get fields or a list/table of rows.
-       i) A record specification is mandatory to specify the fields/columns in an array to be extracted into a data sheet.
-       ii) Record is used with specific purpose. “get”, “filter”, “save” ,“list” and “suggest” are possible values.
+       i) Record is used with specific purpose. “get”, “filter”, “save” ,“list” and “suggest” are possible values.
             * “get”  means it is meant to get this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored. Example: For table agents , Primary key is agentCode.
             
             var data = "{'agentCode':'A004'}";
