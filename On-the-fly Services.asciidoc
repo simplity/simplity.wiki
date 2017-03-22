@@ -1,16 +1,19 @@
 
-== On-the-fly Services ==
-Expected input for a on-the-fly service can be specified. Simplity parses request data for these input and invokes the requested on-the-fly service only if the input data passes all naming convention and validations. In case of any validation error, a response is sent back to client with appropriate messages.In case of success, on-the-fly service fetches the data from database depending upon the input given and sends it back to client.
+=== On-the-fly Services ===
+Expected input for a on-the-fly service can be specified. Simplity parses request data for these input and invokes the requested on-the-fly service only if the input data passes all naming convention and validations. In case of any validation error, a response is sent back to client with appropriate messages.In case of success, on-the-fly service fetches the data from database depending upon the input given and sends it back to client. +
+[underline]#*NOTE: On-the-fly services uses only records and input data.*#
 
 a. Input may contain records. A record may be used to get fields or a list/table of rows.
        i) Record is used with specific purpose. “get”, “filter”, “save” ,“list” and “suggest” are possible values.
-            * “get”  means it is meant to get this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored. Example: For table agents , Primary key is agentCode.Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld].
-----
+            * *“get”*  means it is meant to get this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored.
+            Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
+            Example: For Record agents , Primary key is agentCode.If user wants to get the details about 'A004' agentCode then while calling the function user has to provide the below details :
+
             
             var data = "{'agentCode':'A004'}";
 	Simplity.getResponse("get_tables.agents",data,onSuccess,onError);
 	
-            * “ filter” means the fields in this record are used to specify filtering criterion to get a subset of rows .
+            * *“ filter”* means the fields in this record are used to specify filtering criterion to get a subset of rows .
                 ** Each field is assumed to be optional. 
                 ** Field value is validated for the value-type (like numeric/date etc.) but dataType specification is not used for validation. For example a dataType may have min-length of 5, but as filter field we accept even if only one character is specified. 
                 ** Each field may optionally have an associated condition named as fieldNameOperator. For example if fieldName=”cusomerName” then customerNameOperator. If this is missing, a value of ‘=’ is assumed.
@@ -23,23 +26,28 @@ a. Input may contain records. A record may be used to get fields or a list/table
                 *** ‘><’ means value is to be a range(inclusive). fieldValue is from-value. fieldNameTo is the name field. For example amount=”10” amountOperator=”><” amountTo=”20” will match rows with amount field between 10 and 20 (inclusive)
                 *** ‘~’ means containing this text anywhere
                 *** ‘^’ means field that starts with this text
-                *** ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green.
-                Example: For table agents,
+                *** ‘@’ means matching any one value in the list. fieldValue should have a comma separated list of values. For example color=”red,blue,green”, colorOperator=”@” means rows with color set to red, blue or green. +
+                Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
+                Example: For table agents, if the user wants to filter 'commission' column field from 0.13 to 0.16 then while calling the function user has to provide the below details :
                 
                 	var data = "{'fieldName':'commission','commission':0.13,'commissionOperator':'><','commissionTo':0.16}";
 	Simplity.getResponse("filter_tables.agents",data,onSuccess,onError);
 	
-            * “save” means this is used for add/modify operation.
-                ** “save” means the row is added if primary key is missing, else is used to modify the row with the specified primary key.  Record is updated if primary key values is found, or inserted as a new row if primary key is missing. Example: For table agents :
+            * *“save”* means this is used for add/modify operation.
+                ** “save” means the row is added if primary key is missing, else is used to modify the row with the specified primary key.  Record is updated if primary key values is found, or inserted as a new row if primary key is missing. +
+                Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
+                Example: For table agents, If the user wants to update the agentName to 'Rosy' depending upon agentCode(primary key) then while calling the function user has to provide the below details :
                 
                 	var data = "{'agentCode':'A004','agentName':'Rosy'}";
 	Simplity.getResponse("save_tables.agents",data,onSuccess,onError);
 	
-             * “suggest” means this is used for providing suggested values for a google-suggest-like control on the client. Columns from matching rows are displayed, based on a record definition.
-             Note: For Suggest action, In the Record define suggestionKeyName and suggestionOutputNames as Column field that is required for getting the suggested values and displaying it respectively.
-             Example: For table agents: '_key' is for field value to be searched and '_matchStarting' is for extracting rows starting with supplied chars. _matchStaring will take boolean values: true and false.
+             * *“suggest”* means this is used for providing suggested values for a google-suggest-like control on the client. 
+             ** Columns from matching rows are displayed, based on a record definition.
+             ** **Note**: For Suggest action, In the Record define suggestionKeyName and suggestionOutputNames as Column field that is required for getting the suggested values and displaying it respectively. +
+                Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
+                Example: For table agents: '_key' is for field value to be searched and '_matchStarting' is for extracting rows starting with supplied chars. _matchStaring will take boolean values: true and false. 
              
              var data = "{'_key':'A','_matchStarting':true}";
              
              
-             * “list” is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
+             * **“list” ** is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
