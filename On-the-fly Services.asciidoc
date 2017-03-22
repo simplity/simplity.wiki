@@ -34,9 +34,11 @@ a. Input may contain records. A record may be used to get fields or a list/table
                 	var data = "{'agentCode':'A004','agentName':'Rosy'}";
 	Simplity.getResponse("save_tables.agents",data,onSuccess,onError);
 	
-             * “suggest” means this is used for providing suggested values for a google-suggest-like control on the client. Columns from matching rows are displayed, based on a record definition. Example: For table agents: '_key' is for column name.
+             * “suggest” means this is used for providing suggested values for a google-suggest-like control on the client. Columns from matching rows are displayed, based on a record definition.
+             Note: For Suggest action, In the Record define suggestionKeyName and suggestionOutputNames as Column field that is required for getting the suggested values and displaying it respectively.
+             Example: For table agents: '_key' is for field value to be searched and '_matchStarting' is for extracting rows starting with supplied chars. _matchStaring will take boolean values: true and false.
              
-             var data = "{'_key':'PHONE_NO','_matchStarting':true,'PHONE_NO':'077'}";
+             var data = "{'_key':'A','_matchStarting':true}";
              
              
              * “list” is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
