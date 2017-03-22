@@ -4,7 +4,8 @@ Expected input for a on-the-fly service can be specified. Simplity parses reques
 
 a. Input may contain records. A record may be used to get fields or a list/table of rows.
        i) Record is used with specific purpose. “get”, “filter”, “save” ,“list” and “suggest” are possible values.
-            * “get”  means it is meant to get this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored. Example: For table agents , Primary key is agentCode.
+            * “get”  means it is meant to get this record with primary key. Only the primary key field of the record is expected as input. Other fields are all ignored. Example: For table agents , Primary key is agentCode.Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld].
+----
             
             var data = "{'agentCode':'A004'}";
 	Simplity.getResponse("get_tables.agents",data,onSuccess,onError);
