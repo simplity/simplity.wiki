@@ -10,8 +10,8 @@ a. Input may contain records. A record may be used to get fields or a list/table
             Example: For Record agents , Primary key is agentCode.If user wants to get the details about 'A004' agentCode then while calling the function user has to provide the below details :
 
             
-            var data = "{'agentCode':'A004'}";
-	Simplity.getResponse("get_tables.agents",data,onSuccess,onError);
+        var data = "{'agentCode':'A004'}";
+	        Simplity.getResponse("get_tables.agents",data,onSuccess,onError);
 	
             * *“ filter”* means the fields in this record are used to specify filtering criterion to get a subset of rows .
                 ** Each field is assumed to be optional. 
@@ -30,8 +30,8 @@ a. Input may contain records. A record may be used to get fields or a list/table
                 Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
                 Example: For table agents, if the user wants to filter 'commission' column field from 0.13 to 0.16 then while calling the function user has to provide the below details :
                 
-                	var data = "{'fieldName':'commission','commission':0.13,'commissionOperator':'><','commissionTo':0.16}";
-	Simplity.getResponse("filter_tables.agents",data,onSuccess,onError);
+        var data = "{'fieldName':'commission','commission':0.13,'commissionOperator':'><','commissionTo':0.16}";
+	        Simplity.getResponse("filter_tables.agents",data,onSuccess,onError);
 	
             * *“save”* means this is used for add/modify operation.
                 ** “save” means the row is added if primary key is missing, else is used to modify the row with the specified primary key.  Record is updated if primary key values is found, or inserted as a new row if primary key is missing. +
@@ -39,7 +39,7 @@ a. Input may contain records. A record may be used to get fields or a list/table
                 Example: For table agents, If the user wants to update the agentName to 'Rosy' depending upon agentCode(primary key) then while calling the function user has to provide the below details :
                 
                 	var data = "{'agentCode':'A004','agentName':'Rosy'}";
-	Simplity.getResponse("save_tables.agents",data,onSuccess,onError);
+	                Simplity.getResponse("save_tables.agents",data,onSuccess,onError);
 	
              * *“suggest”* means this is used for providing suggested values for a google-suggest-like control on the client. 
              ** Columns from matching rows are displayed, based on a record definition.
@@ -50,4 +50,10 @@ a. Input may contain records. A record may be used to get fields or a list/table
              var data = "{'_key':'A','_matchStarting':true}";
              
              
-             * **“list” ** is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
+             * **“list” ** is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. 
+             ** Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. 
+             ** In case the record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name. +
+             Check out the **helloworld** example:  https://github.com/simplity/simplity/tree/master/examples/helloworld#asciidoctor[helloworld]. +
+                Example: For table agents: '_key' is for field value.
+             
+              var data = "{'_key':'A'}"; Simplity.getResponse("list_tables.agents",data,onSuccess,onError);
