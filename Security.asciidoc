@@ -1,1 +1,19 @@
-Login Service
+Simplity provides an easy way to deal with Authentication and Authorization.
+
+Following attributes in application.xml deals with these in different aspects. 
+
+== loginServiceName
+
+This designated service is executed as a login-service, or after a login, depending on your infra-structure development. Login service can have two purposes:
+
+1. **Authentication :** This service may take login credentials from a client and authenticate. If the site uses SSO cookie, this service may validate the SSO cookie and get the login credential from central system.
+
+2. **Setting session/global parameters:** Most practical applications use some attributes (like roles, privileges and preferences) of the logged-in user across services. Login service may fetch these attributes and set them as session parameters. Simplity provides a simple way to set these attributes, and automatically makes them available to all services, as if they are part of the input that is sent from client.
+
+== accessController
+
+This designated class which implemants **AccessController** decides whether logged-in userId be served a given service or not.
+
+== logoutServiceName
+
+This service is invoked when the client explicitly requests a logout as well as when there is a session expiry.
