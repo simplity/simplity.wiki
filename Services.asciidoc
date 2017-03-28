@@ -183,11 +183,11 @@ a. Input may contain fields. These are extracted into the fields collection in s
 === Security ===
 Simplity considers three aspects while dealing with security.
 
-*Service level : Includes authorization and xxx-level for services for the logged-in user. For each service, the application has to decide whether the logged-in user is authorized to
-* avail this service.
-* deal with the specific document	(record, data) being asked for.		
-* Modify/create data as requested in this service.
-* Any business logic/rule that would apply differently based on the logged-in user
+* Service level : Includes authorization and xxx-level for services for the logged-in user. For each service, the application has to decide whether the logged-in user is authorized to
+** avail this service.
+** deal with the specific document(record, data) being asked for.		
+** Modify/create data as requested in this service.
+** Any business logic/rule that would apply differently based on the logged-in user
 This is the responsibility of service designer. Simplity provides necessary tools and techniques, but it is the primary responsibility of the service designer to elicit required information from business users and implement them.
 * Application level : Primarily deals with infection of run-time logic with help of malicious but legitimate data. For example SQL injection and script injections. 
 
@@ -198,7 +198,7 @@ This aspect is handled primarily by Simplity. All the features provided by Simpl
 For example, Simplity transmits all data as pure data to the client. Client-side features of Simplity ensure that user-originated data is 	never parsed by the browser. Similarly, all SQLs that are executed at run time are either prepared statements, or are synthesized by Simplity based on data supplied by the service.
 * External to the application : These are the risks associated the way the application is deployed on the field. For example if this is exposed to the internet. Simplity simply delegates this to the infrastructure. It takes no accountability, at the same time puts no restriction on the kind of security set-up that the infrastructure layer puts in place.
 
-Micro-services architecture enforced by Simplity on the application design and development ensures that the application inherently has no awareness about the deployment. Application is ALWAYS working inside a secure JVM. Simplity supplied “agent” is its only connection to the external world. This arrangement provides complete flexibility for Simplity to keep evolving along with the 	infrastructure layer.
+Micro-services architecture enforced by Simplity on the application design and development ensures that the application inherently has no awareness about the deployment. Application is ALWAYS working inside a secure JVM. Simplity supplied “agent” is its only connection to the external world. This arrangement provides complete flexibility for Simplity to keep evolving along with the infrastructure layer.
 
 
 == Logging ==
