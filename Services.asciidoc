@@ -190,11 +190,8 @@ Simplity considers three aspects while dealing with security.
 ** Any business logic/rule that would apply differently based on the logged-in user
 This is the responsibility of service designer. Simplity provides necessary tools and techniques, but it is the primary responsibility of the service designer to elicit required information from business users and implement them.
 * Application level : Primarily deals with infection of run-time logic with help of malicious but legitimate data. For example SQL injection and script injections. 
-
 In general, this is the kind of security issue where an authenticated user makes a legitimate request but the data that accompanies the request exploits the programming vulnerabilities to change the behaviour of the application. 
-
 This aspect is handled primarily by Simplity. All the features provided by Simplity are thoroughly reviewed for such vulnerabilities, and we continue to re-check them based on latest best practices in the industry.
-
 For example, Simplity transmits all data as pure data to the client. Client-side features of Simplity ensure that user-originated data is 	never parsed by the browser. Similarly, all SQLs that are executed at run time are either prepared statements, or are synthesized by Simplity based on data supplied by the service.
 
 * External to the application : These are the risks associated the way the application is deployed on the field. For example if this is exposed to the internet. Simplity simply delegates this to the infrastructure. It takes no accountability, at the same time puts no restriction on the kind of security set-up that the infrastructure layer puts in place.
