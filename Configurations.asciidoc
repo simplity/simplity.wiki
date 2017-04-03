@@ -160,7 +160,7 @@ SQL is the language that is used to direct the rdbms to retrieve data, manipulat
 * mutliselect : Data extraction sql. More than one row may be returned. (like filter)
 * update: data manipulation  sql. Number of Rows affected is returned.
 |preparedStatement|yes|sql formatted properly as a prepared statement. Simplity does not check the syntax of the sql. Developer has to ensure that the prepared statement and the sql parameters are designed properly.
-|inputParameters|no|Refer ro SqlParamter attributes. Specifies the parameters that are in the right sequence for each of the â€˜?â€™ in the prepared statement. 
+|inputParameters|no|Refer ro SqlParamter attributes. Specifies the parameters that are in the right sequence for each of the "?" in the prepared statement. 
 |inputRecordName|no|If you have a record whose fields are in the right order for this prepared statement, use this feature rather than listing inputParameters.
 |outputRecordName|no|This is the preferred way to specify the output.
 |ouputParameters|no|In case you do not have a re-use for a record as output, you may list the output parameters instead of specifying a record name. Provide the output fields in the right order. name and dataType are the attributes of an output parameter.
@@ -239,7 +239,7 @@ Messages are organized in one or more files under msg/ folder. Attributes of mes
 |useTimestampForConcurrency|no|It is common practice to detect â€˜dirty-updateâ€™ using last modified time stamp. Example,user A reads a row, user B also reads the same row while user A is still looking at it. User A updates the row. Now, user B, who is unaware of the latest values A has updated, makes changes to this row, and submits for update.  This, in most case, should not allowed because amongst other things, user B may be unintentionally over-writing user Aâ€™s changes. 
 
 Ensure that you have designated a field as fieldType=â€�modifiedAtâ€� and its dataType=â€�timestampâ€�. And that you have extracted the timestamp for the client to send it back for the update service request.
-|okToCacheList|no|Applicable if you have set up this application for caching (refer to application.xml settings). The auto service (on-the-fly-service) list_recordName can be marked for caching by setting this attribute to true. Caching would be across all users. If listGroupKeyName is specified, then caching will happen for each value of that field, else it wouldnâ€™t depend on input.
+|okToCacheList|no|Applicable if you have set up this application for caching (refer to application.xml settings). The auto service (on-the-fly-service) list_recordName can be marked for caching by setting this attribute to true. Caching would be across all users. If listGroupKeyName is specified, then caching will happen for each value of that field, else it wouldn't depend on input.
 |=======
 
 
@@ -253,14 +253,14 @@ Fields make up a record.
 
 - holds data for this field.
 * primaryKey this is the primary for this record
-    *parentKey â€“ links to primary of parent record
-    *foreignKey â€“ links to primary key of a related record, (not the parent record)
-    *createdTimeStamp â€“ maintains time stamp when row is added. Simplity sets value to this field automatically if save action is executed using this record.
-    *createdByUser â€“ userId that created this row. Automatically populated during a save operation
-    *modifiedByUser â€“ user id that last modified this row. Automatically populated during a save operation
-    *modifiedTimeStamp  â€“ maintains time stamp when row is last modified. Simplity sets value this field automatically if save action is executed using this record. Also, value this field is used for checking concurrency during a modify action.
+    *parentKey - links to primary of parent record
+    *foreignKey - links to primary key of a related record, (not the parent record)
+    *createdTimeStamp - maintains time stamp when row is added. Simplity sets value to this field automatically if save action is executed using this record.
+    *createdByUser - userId that created this row. Automatically populated during a save operation
+    *modifiedByUser - user id that last modified this row. Automatically populated during a save operation
+    *modifiedTimeStamp  - maintains time stamp when row is last modified. Simplity sets value this field automatically if save action is executed using this record. Also, value this field is used for checking concurrency during a modify action.
     *view  all fields in a view have this value.
-    *temp â€“ this field is not part of the table. Default for all fields in a dataStructure
+    *temp - this field is not part of the table. Default for all fields in a dataStructure
 |dataType|yes|One of the declared data types.
 |columnName|no|Name of the database column. Defaults to name.
 |isNullable|no|Is this a nullable column in the database.
@@ -270,11 +270,12 @@ Fields make up a record.
 |isRequired|no|Is this field mandatory when a client is expected to send fields for this record? Typically this is for an add operation. Simplity takes care making it optional for actions like filter and read.
 |defaultValue|no|Applicable if this field is optional. Value to be used if client has not specified value for this field.
 |basedOnField|no|This is for inter-field validation. This is used if this field is required if the other field is specified. Say A and B are optional. But if A is specified, then B should also be specified.
-|otherField|no|If one of the two fields is to be specified, then use this feature. You need to specify otherField for one of them. That is, if one of A or B is required, you may set otherField=â€�Bâ€� for A. DO not specify otherField=â€�Aâ€� for B also.
+|otherField|no|If one of the two fields is to be specified, then use this feature. You need to specify otherField for one of them. That is, if one of A or B is required, you may set otherField=? for A. DO not specify otherField=? for B also.
 |fromField|no|If this field is a to-field of a from-to duo, specify this attribute. For one duo, setting on one field is sufficient. However, we have  provided fromFiled as well as toField to allw a field to be part f more than one pairs. 
 |toField|no|refer to fromField.
 |messageName|no|Name of message component to be used in case this field fails validation.
-|======
+|=======
+
 
 == Service ==
 In Service Oriented Architecture (SOA) it is all about services. In this approach, server is viewed as a logical entity that can respond to all the published services.  
@@ -308,15 +309,16 @@ Service context has the following attributes.
 *  Service now returns with the response, as well as any session fields that may have been requested back.
 
 Service has the following attributes
+
 |=======
 |Attribute name|Required?|Description
 |name|yes|Should be same as the file name (without .xml) in which this specification is saved. This would be the last part of the qualified name. 
 |moduleName|no|Should match the folder structure under which this component is saved. If a.b.c is the published name of this service then module name is a.b, service name is c, and the component is saved as /a/b/c.xml  under the the root folder meant for saving services.
-|dbAccessType|yes|none â€“ no db access
-* readOnly â€“ only read access. No write.
-* readWrite â€“ write access, under a transaction.
-* autoCommit â€“ write access but no transactions. Writes are immediately committed and no roll-back is possible. Should be used with care, as the service may end-up with half of its work done.
-* subservice â€“ this service consists of other services and no other action. Each such service manages its own dbAccess.
+|dbAccessType|yes|none - no db access
+* readOnly - only read access. No write.
+* readWrite - write access, under a transaction.
+* autoCommit - write access but no transactions. Writes are immediately committed and no roll-back is possible. Should be used with care, as the service may end-up with half of its work done.
+* subservice - this service consists of other services and no other action. Each such service manages its own dbAccess.
 |inputData|no|specified data that is expected from client
 |outputData|no|specifies what data need to be sent t client on success of this service. In case of error, output data is ignored and error messages are sent instead.
 |actions|yes|actions to be executed 
@@ -327,11 +329,12 @@ Service has the following attributes
 |referredserviceForOutput|no|fully qualified name of another service that has the same output requirement. This is a simple feature to avoid duplicating output specification across related services that are expected to respond with same set of data by design.
 |executeInBackground|no|true if this service must be executed in background always. Service request would return with an information message that the service has been successfully initiated. 
 |canBeCachedByFields|no|applicable if caching is enabled for the application. Possible values 
-* null â€“ default. Do not cache
-* â€œâ€� (empty string) â€“ cache this. Example : countries in the world.
-* â€œfieldNameâ€� â€“ cache this based on values of field1. Example : stateNames cached by country code. You can specify more than one fields as a comma separated list.
-* â€œ_userIdâ€� â€“ cache this per user. That is, response is same for a given user, but different for different users. Example : user preferences
-Though this is very similar to caching for a value of a field, the caching strategy could be different because of user-sessions. â€œ_userId,fieldName,field2,..â€� â€“ combination of above two cases. That is, this is to be cached per user, but also based on values of one or more field values.
+* null - default. Do not cache
+* "empty string" cache this. Example : countries in the world.
+* "fieldName" cache this based on values of field1. Example : stateNames cached by country code. You can specify more than one fields as a comma separated list.
+* "userId" cache this per user. That is, response is same for a given user, but different for different users. Example : user preferences
+Though this is very similar to caching for a value of a field, the caching strategy could be different because of user-sessions. "_userId,fieldName,field2,.." combination of above two cases. That is, this is to be cached per user, but also based on values of one or more field values.
+|=======
 
 
 == Input Data ==
