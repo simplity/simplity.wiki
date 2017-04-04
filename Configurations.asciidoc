@@ -29,9 +29,9 @@
 * <<Save Action>>
 * <<ExecuteSql Action>>
 * <<ExecuteSp Action>>
-* <<KeyValueList  Action>>
-* <<ReadChildren  Action>>
-* <<FileProcessor  Action>>
+* <<KeyValueList Action>>
+* <<ReadChildren Action>>
+* <<FileProcessor Action>>
 - <<Business Logic>>
 * <<LogicAction>>
 * <<ComplexLogicAction>>
@@ -554,7 +554,7 @@ If your db operation is more complex, you may write a stored procedure and execu
 |outputSheetNames|no|It is possible for a stored procedure to return one or more result sets. If your stored procedure has such a design, then the sheet names can be over-ridden using a comma separated list. Sheet names generally default to the one derived from the record name.
 |=======
 
-=== KeyValueList  Action ===
+=== KeyValueList Action ===
 
 This action is designed specifically for server to send list of possible values for a drop-down for a control (input field) on the client. Auto-service feature is available with naming convention list_recordName. However this action is provided in case you want to send the list as part of another service.
 Record must specify listFieldName to the column that is to be displayed by the client, while the primary key would be the internal value. In case the  record has list of values grouped by another key, like states for a given country, then the record must also specify listGroupKeyName. And the client has to send the value for this group field with that field name, or in a special field name called _key.
@@ -564,7 +564,7 @@ Record must specify listFieldName to the column that is to be displayed by the c
 |outputSheetName|no|Defaults to sheet name for the record. List of values is returned in this sheet.
 |=======
 
-=== ReadChildren  Action ===
+=== ReadChildren Action ===
 
 Action that reads rows from one or more child records based on value of a parent key.  
 |=======
@@ -574,7 +574,7 @@ Action that reads rows from one or more child records based on value of a parent
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
 |=======
 
-=== FileProcessor  Action ===
+=== FileProcessor Action ===
 
 Action that access/modify a collection of files and programs.
 |=======
