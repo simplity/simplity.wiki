@@ -337,10 +337,15 @@ Service has the following attributes
 |referredserviceForOutput|no|fully qualified name of another service that has the same output requirement. This is a simple feature to avoid duplicating output specification across related services that are expected to respond with same set of data by design.
 |executeInBackground|no|true if this service must be executed in background always. Service request would return with an information message that the service has been successfully initiated. 
 |canBeCachedByFields|no|applicable if caching is enabled for the application. Possible values 
+
 * null - default. Do not cache
+
 * "empty string" cache this. Example : countries in the world.
+
 * "fieldName" cache this based on values of field1. Example : stateNames cached by country code. You can specify more than one fields as a comma separated list.
+
 * "userId" cache this per user. That is, response is same for a given user, but different for different users. Example : user preferences
+
 Though this is very similar to caching for a value of a field, the caching strategy could be different because of user-sessions. "_userId,fieldName,field2,.." combination of above two cases. That is, this is to be cached per user, but also based on values of one or more field values.
 |=======
 
@@ -376,10 +381,15 @@ You use an input record to use a record that you have already defined. You have 
 |minRows|no|Minimum number of rows expected.
 |maxRows|no|Maximum number of columns. It is certainly a good practice to put a practical limit.
 |dataPurpose|no|Convenient feature to manage input for the same database table, but for different operations like read, update etc..
+
 *read: Only key field of this record is expected, and it is mandatory. To be sued if this service is meant to read a key-based row from the table/view  associated with this record
+
 *filter: If this service is meant to search/filter rows from the underlying table/view. All fields would be optional, irrespective of the specification in the record. Also, each field can have the operator to be used for the value with the field name as <fieldname>Operator.  In case the field is number or date, and the operator is between (><) then an additional value is expected in field name <fieldname>To. Default operator is =. <, <=, >, >=, !=, ~(like), and ><(between) are the valid operators. Refer to filter step.
+
 *save : insert of update of records. Primary key is ignored for insert if key is to be generated, while it is mandatory for update. Time stamp field, if specified in record, would be mandatory for update operation.
+
 *subset: all fields, other than the primary key, are optional.
+
 |saveActionExpected|no|If purpose is save we may expect  a special field called _saveAction. You may make this field mandatory with this attribute. Default is to decide the action based on presence of key value.
 |parentSheetName|no|Used for receiving hierarchical data. If specified, rows for this record would be present as arrays in each row of the parent sheet with this sheet name as attribute name. <Refer to an example in tutorial>
 |linkColumnInThisSheet|no|Required if parentSheetName is specified. Name of the column in this sheet that has the key value of the parent sheet.
@@ -557,8 +567,11 @@ Action that access/modify a collection of files and programs.
  row.
 |renameInFileTo|no|After processing, should the in-file be renamed, so that it wouldn't be processed  again.
 |=======
+
 Elements available for FileProcessor are :
-1. actionOnInvalidInputRow - An action that is invoked if the input row fails data-type validation.
+
+1.actionOnInvalidInputRow - An action that is invoked if the input row fails data-type validation.
+
 2.actionOnErrorWhileProcessing - An action that is invoked if an error was flagged by the processing logic.
 
 
@@ -639,9 +652,13 @@ Actions are executed in sequence by default. However, you may want to either sto
 |=======
 |Attribute |Required?|Description
 |toAction|yes|Name of the action to jump to. Following special names can be used
+
 *_stop : stop execution, and simulate as if the service has completed execution
+
 *_error: stop execution signaling an error, so that any transaction is rolled back
+
 *_break: valid inside a loop block. Execution continues after the loop
+
 *_continue: this loop is stopped and the next loop starts
 |=======
 
