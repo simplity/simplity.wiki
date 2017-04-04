@@ -596,12 +596,24 @@ Action that access/modify a collection of files and programs.
 |renameInFileTo|no|After processing, should the in-file be renamed, so that it wouldn't be processed  again.
 |=======
 
-Elements available for FileProcessor are :
+**Elements available for FileProcessor are :**
 
-1.actionOnInvalidInputRow - An action that is invoked if the input row fails data-type validation.
+* **actionOnInvalidInputRow** - An action that is invoked if the input row fails data-type validation.
 
-2.actionOnErrorWhileProcessing - An action that is invoked if an error was flagged by the processing logic.
+* **actionOnErrorWhileProcessing** - An action that is invoked if an error was flagged by the processing logic.
 
+* **actions** - Set of actions to be performed on successful processing of each row.
+
+* **associatedInputFiles** - any associated files that need to be read along with the primary input file. Refer to flatFile attributes.
+
+=== flatFile ===
+|=======
+|Attribute name|Required?|Description
+|fileNamePattern|yes|file name composed of {name} and {ext} that represent name and extension of primary file name for example ../folder/{name}-abc.{ext}
+|recordName|yes|qualified name of record that defines the columns in this flat file
+|dataFormat|yes|format of data received in the file
+|=======
+**NOTE:** No. of rows in the primary input file and associated files should be same.
 
 == Business Logic == 
 We recommend that the business logic be implemented using java code. A typical business logic should not be dependent on the actual rdbms operations, but should be based on data structure (that may well mimic tables in the rdbms). Such an approach separates database i/o operations from logic. A good business logic expects certain inputs in the service context. It carries out its logic and may
