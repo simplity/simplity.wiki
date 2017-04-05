@@ -291,6 +291,7 @@ Batch is a list of all the jobs to be managed as batch/background services. This
 |defaultUserId|no|userId to be used for running the batch. Defaults to setting in application.xml, or "100". Over-ridden by the setting at job level.
 |=======
 **Elements available for Batch are :**
+
 * **jobs:** Refer to job attributes.
 
 === job ===
