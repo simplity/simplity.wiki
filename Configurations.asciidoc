@@ -289,8 +289,9 @@ Batch is a list of all the jobs to be managed as batch/background services. This
 |name|yes|Unique within a module.
 |moduleName|no|Should match the folder structure under which this component is saved. If a.b.c is the published name of this batch then module name is a.b, batch name is c, and the component is saved as /a/b/c.xml under the root folder meant for batch jobs (/batch/).
 |defaultUserId|no|userId to be used for running the batch. Defaults to setting in application.xml, or "100". Over-ridden by the setting at job level.
-|jobs|yes|jobs to be executed. Refer to job attribute.
 |=======
+**Elements available for Batch are :**
+* **jobs:** Refer to job attributes.
 
 === job ===
 
