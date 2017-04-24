@@ -757,6 +757,7 @@ Log values of fields and sheets into trace at this point.
 
 === LdapAuthenticate Action ===
 
+The action will authenticate the user with LDAP server and return the user id in the context.
 |=======
 |Attribute |Required?|Description
 |principal|yes|Pass the user id that needs to authenticated using LDAP
