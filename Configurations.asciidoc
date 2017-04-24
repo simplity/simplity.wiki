@@ -55,6 +55,7 @@
 * <<Log Action>>
 * <<Loop Action>>
 * <<LdapAuthenticate Action>>
+* <<LdapLookup Action>>
 * <<RenameSheet Action>>
 * <<RowExists Action>>
 * <<SetValue Action>>
@@ -851,10 +852,21 @@ Log values of fields and sheets into trace at this point.
 
 === LdapAuthenticate Action ===
 
+The action will authenticate the user with LDAP server and return the user id in the context.
 |=======
 |Attribute |Required?|Description
 |principal|yes|Pass the user id that needs to authenticated using LDAP
 |credentials|yes|Pass the password for the given user id that for LDAP authentication
+|=======
+
+=== LdapLookup Action ===
+
+The action looks up the attribute value for the particular object from Ldap and stores it in the service context
+|=======
+|Attribute |Required?|Description
+|objectId|yes|The id of the object to be looked, ex: 'cn:Sunita Williams'
+|attrName|yes|The attibute name of the object, ex:'attrName:surname'
+|fieldName|yes|The name of the field to which the attribute value is stored in the service context
 |=======
 
 === RenameSheet Action ===
