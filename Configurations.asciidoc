@@ -767,7 +767,7 @@ The action will authenticate the user with LDAP server and return the user id in
 
 === LdapLookup Action ===
 
-The action lookup the attribute for the particular object from Ldap.
+The action looks up the attribute value for the particular object from Ldap and stores it in the service context
 |=======
 |Attribute |Required?|Description
 |objectId|yes|The id of the object to be looked, ex: 'cn:Sunita Williams'
