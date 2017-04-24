@@ -43,6 +43,7 @@
 * <<JumpTo Action>>
 * <<Log Action>>
 * <<Loop Action>>
+* <<LdapAuthenticate Action>>
 * <<RenameSheet Action>>
 * <<RowExists Action>>
 * <<SetValue Action>>
@@ -719,6 +720,14 @@ Log values of fields and sheets into trace at this point.
 |Attribute |Required?|Description
 |sheetName|yes|data sheet to loop on. Actions specified for this loop are executed once for each row in this data sheet. Columns from a row are copied as fields in the service context for each loop.  This is broken if there is any JumpTo action that may have any special value, or is jumping to an action outside the block.
 |actions|yes|actions that make up the body of this loop
+|=======
+
+=== LdapAuthenticate Action ===
+
+|=======
+|Attribute |Required?|Description
+|principal|yes|Pass the user id that needs to authenticated using LDAP
+|credentials|yes|Pass the password for the given user id that for LDAP authentication
 |=======
 
 === RenameSheet Action ===
