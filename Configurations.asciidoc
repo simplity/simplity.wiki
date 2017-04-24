@@ -34,6 +34,15 @@
 * <<FileProcessor Action>>
 * <<BatchProcessor Action>>
 ** <<BatchRowProcessor>>
+. <<ActionBeforeChildren>>
+. <<ActionAfterChildren>>
+. <<ChildProcessors>>
+. <<Aggregators>>
+.. <<Aggregator>>
+. <<InputFile>>
+. <<InputQueue>>
+. <<OutputFile>>
+. <<OutputQueue>>
 - <<Business Logic>>
 * <<LogicAction>>
 * <<ComplexLogicAction>>
@@ -642,6 +651,91 @@ Action that gives details of what to process.
  specified or inputFile is to be specified.
 |=======
 
+
+==== ActionBeforeChildren ==== 
+Action to be executed for this row, before processing any child row. If there are more than one row use block 
+ action to group them.
+|=======
+|Attribute name|Required?|Description
+|actions|no|actions that make up the body of this ActionBeforeChildren.
+|=======
+
+==== ActionAfterChildren ==== 
+Action to be executed for this row, after processing any child rows. If there are more than one row use block 
+ action to group them.
+|=======
+|Attribute name|Required?|Description
+|actions|no|actions that make up the body of this ActionBeforeChildren.
+|=======
+
+==== ChildProcessors ====
+One or more file processors associated with this. Like lines for a header.
+
+==== Aggregators ==== 
+Action to be executed for creating aggregated fields group by keys.
+
+===== Aggregator ===== 
+|=======
+|Attribute name|Required?|Description
+|aggregationType|yes|It is possible to output the value as decimal or integral irrespective of the input field type.
+|inputFieldName|yes|Name of the field/column in the child row being accumulated. For count, use * as the name if you want to count all rows. Otherwise only rows with non-null value of this column are counted.
+|outputFieldName|yes|Name of the field/column with which the aggregated value is written out to parent row/context.
+|outputIsDecimal|no|Relevant for math functions. Default would be to output accumulated value as number/integer.
+|=======
+
+
+==== InputFile ==== 
+Specify details of input file.
+|=======
+|Attribute name|Required?|Description
+|fileName|yes|For primary input file, this is the file-name-pattern as a regular expression. This is NOT wild card. If there is only one file, you may use $fieldName, @propertyName as well. For child-file, this may be expressed as part of the main file name. {name} and {ext} will stand for name and extension of primary file. or an output file, the reference file is always the corresponding input file. The file name is relative to the rootFolder as specified in batchProcess.
+|dataFormat|yes|In what format is data received in the file?
+|recordName|yes|Qualified name of record that defines the fields in this flat file.
+|conditionToProcess|no|If there are checks/conditions to ignore/reject a row, specify the expression here. Row that is read is selected for further processing only if this condition evaluates to true.
+|deleteFile|no|not valid if renameInfileTo is specified. if set to true, file is deleted after processing.
+|linkFieldsInParentRow|no|Required if linkFieldsInThisRow is specified. This is the list of fields in the parent record to be matched.
+|linkFieldsInThisRow|no|For a child file that may have more than one row for a parent row. This is the list of fields in this file that are to be matched with corresponding fields in parent as specified in linkFieldsInParentRow.
+|renameInfileTo|no|Name of file relative to rootFolder that may contain {name} and {ext} as name/ext of input file name. 
+ $fieldName to get it as a field.
+|=======
+
+==== InputQueue ==== 
+|=======
+|Attribute name|Required?|Description
+|bodyFieldName|no|Field name that is used to extract message body into, or for preparing it. Valid if messsageBody is used.
+|extractAll|no|Trust the producer and extract all data from message.
+|queueName|no|JNDI name to locate the queue. Required for request queue. Temp queue is used for response if name is not specified.
+|messageBodyType|no|If the message body is used for transporting data, how is it formatted?
+|messageExtractor|no|custom java class that extracts fields from message into service context. This class should implement DataExtractor interface.
+|messageFormatter|no|custom java class that creates the message from service context. This class should implement MessageFormatter interface.
+|messageType|no|In case this attribute is used for the queue and being used by your application.
+|=======
+
+==== OutputFile ==== 
+Specify details of output file, if any.
+|=======
+|Attribute name|Required?|Description
+|fileName|yes|For primary input file, this is the file-name-pattern as a regular expression. This is NOT wild card. If there is only one file, you may use $fieldName, @propertyName as well. For child-file, this may be expressed as part of the main file name. {name} and {ext} will stand for name and extension of primary file. or an output file, the reference file is always the corresponding input file. The file name is relative to the rootFolder as specified in batchProcess.
+|dataFormat|yes|In what format is data received in the file?
+|recordName|yes|Qualified name of record that defines the fields in this flat file.
+|conditionToOutput|no|if the output row should not be written conditionally. Ensure that this expression evaluates to a boolean value.
+|deleteFile|no|not valid if renameInfileTo is specified. if set to true, file is deleted after processing.
+|linkFieldsInParentRow|no|Required if linkFieldsInThisRow is specified. This is the list of fields in the parent record to be matched.
+|renameInfileTo|no|Name of file relative to rootFolder that may contain {name} and {ext} as name/ext of input file name. 
+ $fieldName to get it as a field
+|=======
+
+==== OutputQueue ==== 
+|=======
+|Attribute name|Required?|Description
+|bodyFieldName|no|Field name that is used to extract message body into, or for preparing it. Valid if messsageBody is used.
+|extractAll|no|Trust the producer and extract all data from message.
+|queueName|no|JNDI name to locate the queue. Required for request queue. Temp queue is used for response if name is not specified.
+|messageBodyType|no|If the message body is used for transporting data, how is it formatted?
+|messageExtractor|no|custom java class that extracts fields from message into service context. This class should implement DataExtractor interface.
+|messageFormatter|no|custom java class that creates the message from service context. This class should implement MessageFormatter interface.
+|messageType|no|In case this attribute is used for the queue and being used by your application.
+|=======
 
 === flatFile ===
 |=======
