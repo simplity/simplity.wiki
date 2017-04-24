@@ -32,6 +32,8 @@
 * <<KeyValueList Action>>
 * <<ReadChildren Action>>
 * <<FileProcessor Action>>
+* <<BatchProcessor Action>>
+** <<BatchRowProcessor>>
 - <<Business Logic>>
 * <<LogicAction>>
 * <<ComplexLogicAction>>
@@ -609,6 +611,37 @@ Action that access/modify a collection of files and programs.
 * **actions** - Set of actions to be performed on successful processing of each row.
 
 * **associatedInputFiles** - any associated files that need to be read along with the primary input file. Refer to flatFile attributes.
+
+
+=== BatchProcessor Action ===
+
+Action that gives details of what to process. 
+|=======
+|Attribute name|Required?|Description
+|dbAccessType|yes|What kind of transaction management is to be used per row in this batch processing. Enumerated Values : none, readOnly, readWrite, autoCommit, subService, external.
+|exitOnInterrupt|no|Should the batch processing stop after processing the current row in case of an interrupt issued by the admin?.
+|inputFolder|no|Name of the folder where the files where input files are located. use $fieldName to use a field in the service context. Child-input files, if any are also expected in this folder. In case you need to locate them on a different folder, you should use the relative folder prefix as part of the filename for the input.
+ |jmsUsage|no|Use this ONLY IF you use any jms in your service, either inside your java classes, or using JmsConsumer or JmsProducer actions.Enumerated Values : notManaged, serviceManaged, externallyManaged.
+ |outputFolder|no|Name of the folder where the files are to be written out. use $fieldName to use a field in the service context.Child-file output, if any, will also be output to this folder. In case you need to organize them to a different folder, you may use relative path as part of the file name.
+ |schemaNme|no|In case this batch process uses a schema other than the default for the project.
+ |serviceOnErrorAtRowLevel|no|Name of the service to be executed as a sub-service in case of error while processing a row.
+ |serviceOnInvalidInput|no|Name of the service to be executed as a sub-service in case an input row has validation errors.
+ |setActualFileNameTo|no|If this processor is designed to work in more than one file, some logic may need to get the actual file name being processed. This is the field name to which the actual driver file being processed is set to in service 
+ context.
+|=======
+
+=== BatchRowProcessor ===
+
+|=======
+|Attribute name|Required?|Description
+|conditionToAggregate|no|If there are aggregators, and under some circumstances, you want to process the row, but not accumulate/aggregate. If specified, the row is aggregated only if this expression evaluates to true.
+|customInputClassName|no|In case you have custom code that provides input rows for a batch processor. Note that a batchRowProcessor should have one and only one way to input.
+|customOutputClassName|no|If you have custom code that writes some output. This can be provided in addition to outputFile 
+ and outputQueue.
+|inputSql|no|Use this option to use the result of query as the primary driver for batch processing. Either this is to be 
+ specified or inputFile is to be specified.
+|=======
+
 
 === flatFile ===
 |=======
