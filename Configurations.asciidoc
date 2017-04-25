@@ -861,13 +861,37 @@ The action will authenticate the user with LDAP server and return the user id in
 
 === LdapLookup Action ===
 
-The action looks up the attribute value for the particular object from Ldap and stores it in the service context
+The action provides the following lookup service
+  -- exists: To check the object exists in the LDAP Directory
+  -- singleAttr: Lookup the object and return a specific attribute for the object
+  -- multipleAttr: Lookup the object and return the multiple attributes specified in the array
+
+--exists
+
 |=======
 |Attribute |Required?|Description
 |objectId|yes|The id of the object to be looked, ex: 'cn:Sunita Williams'
-|attrName|yes|The attibute name of the object, ex:'attrName:surname'
-|fieldName|yes|The name of the field to which the attribute value is stored in the service context
+|fieldName|yes|The name of the field to which the results true/false is stored in the service context
 |=======
+
+--singleAttr
+
+|=======
+|Attribute |Required?|Description
+|objectId|yes|The id of the object to be looked, ex: 'cn:Sunita Williams'
+|attrName|yes|The name of the attriute to getch from the LDAP Directory
+|fieldName|yes|The name of the field to which the results true/false is stored in the service context
+|=======
+
+--multiAttr
+
+|=======
+|Attribute |Required?|Description
+|objectId|yes|The id of the object to be looked, ex: 'cn:Sunita Williams'
+|outputDataSheetName|yes|The name of the output sheet to which the attribute key and values are stored
+|=======
+
+'attrIDs' as elements of text that specify the attributes to be looked up
 
 === RenameSheet Action ===
 
