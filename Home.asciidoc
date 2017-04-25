@@ -181,6 +181,76 @@
 
     NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
 
+**Mail Related Transactions:**
+
+    * Mail Configuration
+        ** Configure Mail details in application.xml as follows
+            *** SMTP connection string details
+            
+        <mailProperties host="blrkecsmtp01" port="25">
+        </mailProperties>
+
+    * Create Records
+        ** Create records as follows
+            *** Mail attachment record (example: attachment.xml)
+            
+            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+            <record name="attachment" recordType="storage" xmlns="http://www.simplity.org/schema">
+                <fields>
+                    <field columnName="name" dataType="_text" fieldType="data" name="name"/>
+                    <field columnName="filepath" dataType="_text" fieldType="data" name="filepath"/>
+                </fields>
+            </record>
+
+            *** Mail content record (example: mailContent.xml)
+        
+            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+            <record name="sampleMailContent" recordType="storage" xmlns="http://www.simplity.org/schema">
+        	<fields>
+        	    <field columnName="id" dataType="_number" fieldType="primaryKey" name="id" sqlTypeName="VARCHAR"/>
+        	    <field columnName="name" dataType="_text" fieldType="data" name="name" sqlTypeName="VARCHAR"/>
+        	</fields>
+            </record>
+
+            *** Create datasheet and add content into it
+        
+                <createSheet sheetName="mailContent" recordName="sampleMailContent"/>
+		<setValue fieldName="id"  fieldValue="123"></setValue>
+		<setValue fieldName="name"  fieldValue="ABC"></setValue>
+		<setValue fieldName="city"  fieldValue="Bangalore"></setValue>
+		<addRow sheetName="mailContent"/>
+		
+            *** Create datasheet for mail attachment and inline attachment
+		
+		<createSheet sheetName="mailAttachment" recordName="attachment"/>
+		<setValue fieldName="name"  fieldValue="UserServlet1.java"></setValue>
+		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\UserServlet1.java"></setValue>
+		<addRow sheetName="mailAttachment"/>
+        
+                <createSheet sheetName="inlineMailAttachment" recordName="mail.attachment"/>
+		<setValue fieldName="name"  fieldValue="Quality1.gif"></setValue>
+		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\Quality1.gif"></setValue>
+		<addRow sheetName="inlineMailAttachment"/>
+            
+            *** Add sendMail tag (include fromId, toIds, ccIds, bccIds, subject, attachmentSheetName, inlineAttachmentSheetName and content tag). In content tag, include type(text/template), templatepath, template, inputSheetName and text tag.
+            
+            <sendMail fromId="foo@mockserver.com" 
+                    toIds="bar@mockserver.com" 
+		    bccIds="bar1@mockserver.com" 
+		    ccIds="bar2@mockserver.com" 
+		    subject="sample subject"
+		    attachmentSheetName="mailAttachment"
+		    inlineAttachmentSheetName="inlineMailAttachment">			
+		    <!-- attachmentSheetName format will have filename and filekey/filepath as the columns -->
+		    <content type="template"
+				templatePath="C:/Users/madhavan_n/Desktop" 
+				template="sample.ftl"
+				inputSheetName="mailContent">
+				<text>hello</text>
+		    </content>
+	    </sendMail>
+
+
 **Utilities:**
 
     * XML Template proposals
