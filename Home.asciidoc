@@ -233,8 +233,8 @@
 		<addRow sheetName="inlineMailAttachment"/>
             
             *** Add sendMail tag (include fromId, toIds, ccIds, bccIds, subject, attachmentSheetName, inlineAttachmentSheetName and content tag). In content tag, include type(text/template), templatepath, template, inputSheetName and text tag.
-            
-            <sendMail fromId="foo@mockserver.com" 
+	
+		<sendMail fromId="foo@mockserver.com" 
                     toIds="bar@mockserver.com" 
 		    bccIds="bar1@mockserver.com" 
 		    ccIds="bar2@mockserver.com" 
@@ -248,7 +248,7 @@
 				inputSheetName="mailContent">
 				<text>hello</text>
 		    </content>
-	    </sendMail>
+	        </sendMail>
 
 
 **Utilities:**
