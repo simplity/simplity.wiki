@@ -213,8 +213,8 @@
             </record>
 
             *** Create datasheet and add content into it
-                
-                <createSheet sheetName="mailContent" recordName="sampleMailContent"/>
+	
+		<createSheet sheetName="mailContent" recordName="sampleMailContent"/>
 		<setValue fieldName="id"  fieldValue="123"></setValue>
 		<setValue fieldName="name"  fieldValue="ABC"></setValue>
 		<setValue fieldName="city"  fieldValue="Bangalore"></setValue>
@@ -226,8 +226,8 @@
 		<setValue fieldName="name"  fieldValue="UserServlet1.java"></setValue>
 		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\SampleFile.java"></setValue>
 		<addRow sheetName="mailAttachment"/>
-        
-                <createSheet sheetName="inlineMailAttachment" recordName="mail.attachment"/>
+	
+		<createSheet sheetName="inlineMailAttachment" recordName="mail.attachment"/>
 		<setValue fieldName="name"  fieldValue="Quality1.gif"></setValue>
 		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\SampleImage.gif"></setValue>
 		<addRow sheetName="inlineMailAttachment"/>
