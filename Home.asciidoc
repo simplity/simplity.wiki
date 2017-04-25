@@ -235,7 +235,7 @@
             *** Add sendMail tag (include fromId, toIds, ccIds, bccIds, subject, attachmentSheetName, inlineAttachmentSheetName and content tag). In content tag, include type(text/template), templatepath, template, inputSheetName and text tag.
 	
 		<sendMail fromId="foo@mockserver.com" 
-                    toIds="bar@mockserver.com" 
+		    toIds="bar@mockserver.com" 
 		    bccIds="bar1@mockserver.com" 
 		    ccIds="bar2@mockserver.com" 
 		    subject="sample subject"
@@ -243,12 +243,12 @@
 		    inlineAttachmentSheetName="inlineMailAttachment">			
 		    <!-- attachmentSheetName format will have filename and filekey/filepath as the columns -->
 		    <content type="template"
-				templatePath="C:/Users/madhavan_n/Desktop" 
-				template="sample.ftl"
-				inputSheetName="mailContent">
-				<text>hello</text>
+			templatePath="C:/Users/madhavan_n/Desktop" 
+			template="sample.ftl"
+			inputSheetName="mailContent">
+			<text>hello</text>
 		    </content>
-	        </sendMail>
+		</sendMail>
 
 
 **Utilities:**
