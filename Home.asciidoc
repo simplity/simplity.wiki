@@ -221,15 +221,15 @@
 		<addRow sheetName="mailContent"/>
 		
             *** Create datasheet for mail attachment and inline attachment
-		
+	
 		<createSheet sheetName="mailAttachment" recordName="attachment"/>
 		<setValue fieldName="name"  fieldValue="UserServlet1.java"></setValue>
-		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\UserServlet1.java"></setValue>
+		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\SampleFile.java"></setValue>
 		<addRow sheetName="mailAttachment"/>
         
                 <createSheet sheetName="inlineMailAttachment" recordName="mail.attachment"/>
 		<setValue fieldName="name"  fieldValue="Quality1.gif"></setValue>
-		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\Quality1.gif"></setValue>
+		<setValue fieldName="filepath"  fieldValue="D:\\Attachment\\SampleImage.gif"></setValue>
 		<addRow sheetName="inlineMailAttachment"/>
             
             *** Add sendMail tag (include fromId, toIds, ccIds, bccIds, subject, attachmentSheetName, inlineAttachmentSheetName and content tag). In content tag, include type(text/template), templatepath, template, inputSheetName and text tag.
