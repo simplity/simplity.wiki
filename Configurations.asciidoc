@@ -31,7 +31,6 @@
 * <<ExecuteSp Action>>
 * <<KeyValueList Action>>
 * <<ReadChildren Action>>
-* <<FileProcessor Action>>
 * <<BatchProcessor Action>>
 ** <<BatchRowProcessor>>
 . <<ActionBeforeChildren>>
@@ -590,42 +589,9 @@ Action that reads rows from one or more child records based on value of a parent
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
 |=======
 
-=== FileProcessor Action ===
-
-Action that access/modify a collection of files and programs.
-|=======
-|Attribute name|Required?|Description
-|inDataFormat|yes| Qualified format of data received in the file.Supported content are fixedWidth and commaSeparated.
-|inFolderName|yes |Name of the folder where the files are to be processed. use $fieldName to use a field in the service context, or 
- @propertyName to get the property value from java context.
-|inFileNamePattern|yes|Pattern of file name.Remember that this is a regular expression and not wild-card. SO, not "*.txt" but ".*\\.txt".
-|inRecordName|yes|Qualified name of record that describes the contents of the file-
- row.
-|conditionForOutput|no|Is there a possibility that you write a subset of records to output? If so, use this boolean expression. Output 
- row is written only if the expression evaluates to true.
-|deleteInFileAfterProcessing|no|Should the input file be deleted after processing? Not relevant if rename option is 
- used.
-|outDataFormat|no|if data has to be written out to a file, in what format do we write?Supported content are fixedWidth and commaSeparated.
-|outFolderName|no|Output folder to write out the outdata sheet.
-|outRecordName|no|Qualified name of record that describes the contents of the out file-
- row.
-|renameInFileTo|no|After processing, should the in-file be renamed, so that it wouldn't be processed  again.
-|=======
-
-**Elements available for FileProcessor are :**
-
-* **actionOnInvalidInputRow** - An action that is invoked if the input row fails data-type validation.
-
-* **actionOnErrorWhileProcessing** - An action that is invoked if an error was flagged by the processing logic.
-
-* **actions** - Set of actions to be performed on successful processing of each row.
-
-* **associatedInputFiles** - any associated files that need to be read along with the primary input file. Refer to flatFile attributes.
-
-
 === BatchProcessor Action ===
 
-Action that gives details of what to process. 
+The action allows the rows/items of file/DB Query/Messages to be processed as batch.
 |=======
 |Attribute name|Required?|Description
 |dbAccessType|yes|What kind of transaction management is to be used per row in this batch processing. Enumerated Values : none, readOnly, readWrite, autoCommit, subService, external.
