@@ -2,6 +2,7 @@
 - <<DB Related Transactions>>
 - <<Mail Related Transactions>>
 - <<JMS Related Transactions>>
+* <<JMS Consumer as a Queue listener>>
 - <<Utilities>>
 - <<Creating Simplity application using archetype>>
 
@@ -355,7 +356,121 @@
         	<outputData dataSheets="commentSheet">
         	</outputData>
         </service>  
+        
+ 
+=== JMS Consumer as a Queue listener ===
+
+ * Configure JMS details in application.xml as follows
     
+            batchJobToRunOnStartup="jmsListener"
+
+* Create batch jmsListener.xml
+        
+    <?xml version="1.0" encoding="UTF-8"?>
+    <batch
+        name="jmsListener"
+        xmlns="http://www.simplity.org/schema"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <jobs>
+        	<job 
+        		name="jmsListener" runInterval="2"
+        		serviceName="jmsWrapper" />
+        </jobs>
+    </batch>
+
+* Create service batch.xml.
+    
+    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <service
+    	xmlns="http://www.simplity.org/schema"
+    	name="batch"
+    	dbAccessType="none"
+    	className="org.simplity.job.BatchManager"
+    >
+    </service>
+
+* Create service extractTokens.xml and add content into it.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <service
+    	name="extractTokens"
+    	dbAccessType="none"
+    	jmsUsage="notManaged"
+    	xmlns="http://www.simplity.org/schema"
+    	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    	<inputData>
+    		<inputRecords>
+    			<inputRecord recordName="comments"/>
+    		</inputRecords>
+    	</inputData>
+    	<actions>
+    		<logic className="org.simplity.logic.ExtractTokens"/>
+    		<log names="tokens"/>
+    	</actions>
+    	<outputData>
+    		<outputRecords>
+    			<outputRecord recordName="comments"/>
+    		</outputRecords>
+    	</outputData>
+    </service>
+    
+* Create service jmsWrapper.xml and add content to it.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <service
+    	name="jmsWrapper"
+    	dbAccessType="none"
+    	jmsUsage="notManaged"
+    	xmlns="http://www.simplity.org/schema"
+    	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    	<actions>
+    		<setValue fieldName="hello" fieldValue="hellofromJMSWrapper"></setValue>
+    		<batchProcessor
+    			dbAccessType="none"
+    			jmsUsage="notManaged">
+    			<batchRowProcessor>
+    				<inputQueue
+    					queueName="jms/Queue01"
+    					recordName="comments" />
+    				<actionBeforeChildren>
+    					<subService serviceName="extractTokens" />
+    				</actionBeforeChildren>
+    			</batchRowProcessor>
+    		</batchProcessor>
+    	</actions>
+    </service>
+
+* Create Java class ExtractTokens and add content into it.
+
+    public class ExtractTokens implements LogicInterface{
+    	String delimsRegex = "//s";
+    	String[] commonWords = {"a","the","and"};
+    	@Override
+    	public Value execute(ServiceContext ctx) {
+    		String comments = ctx.getTextValue("comments");
+    		String[] splitComments = comments.split(delimsRegex);
+    		List<String> tokenList = new ArrayList<String>();
+    		for(String token:splitComments){
+    			if(ifToken(token)){
+    				tokenList.add(token);
+    			}
+    		}		
+    		ctx.setTextValue("tokens", tokenList.toString());
+    		return Value.newBooleanValue(true);
+    	}
+    	private boolean ifToken(String token) {
+    		//do not allow common words
+    		if(Arrays.asList(commonWords).contains(token)){
+    			return false;
+    		}
+    		//do not allow numbers to qualify as tokens
+    		if(token.matches("\\d+")){
+    			return false;
+    		}
+    		return true;
+    	}
+    }
+
     
 == Utilities ==
 
