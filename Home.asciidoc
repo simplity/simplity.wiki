@@ -1,6 +1,7 @@
 - <<Steps to Create Simple Application>>
 - <<DB Related Transactions>>
 - <<Mail Related Transactions>>
+- <<JMS Related Transactions>>
 - <<Utilities>>
 - <<Creating Simplity application using archetype>>
 
@@ -258,6 +259,104 @@
 		</sendMail>
 
 
+== JMS Related Transactions ==
+    * JMS Configuration
+        ** Configure JMS details in application.xml as follows
+            *** QueueConnectionFactory details
+                
+                queueConnectionFactory="jms/__defaultConnectionFactory"   
+
+            
+        ** The following instructions will guide in setting up JMS on the glassfish 4.1.1 server. 
+        
+            *** The asadmin command to create the QueueConnectionfactory(if default is not available) and the Queue
+
+            create-jms-resource --restype javax.jms.ConnectionFactory --description "default factory for subscriptions" --property ClientId=ID01 jms/__defaultConnectionFactory
+            create-jms-resource --restype javax.jms.Queue --property Name=Queue01 jms/Queue01
+    
+
+        ** The following instructions will guide in setting up JMS on the wildfly 10.0 server. 
+            *** Follow the below steps to create Connection Factory and Queue in the wildfly server
+            
+                1. Start the wildfly server. 
+                2. From the browser, go to wildfly console screen --> Configuration --> Subsystems --> Messaging - ActiveMQ --> select default --> click on Queues/Topics.
+                3. Select Connection Factories --> click on Add --> enter Name, JNDI Name, Connectors. --> click on Save button.
+                4. Select Queues/Topics --> click on Add --> enter Name, JNDI Names --> click on Save button.
+
+        ** After creating Connection Factory and Queue, update the following files in the jmsDemo application,
+            1. Update the queueConnectionFactory field in application.xml file.
+            2. Update the queueName field in jmsProducer.xml and jmsConsumer.xml file.   
+     
+    * Create Records
+        ** Create records as follows
+            *** JMS structure record (example: comments.xml)
+                
+        <?xml version="1.0" encoding="UTF-8"?>
+        <record
+            name="comments"
+            recordType="structure"
+            xmlns="http://www.simplity.org/schema"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        	<fields>
+        		<field name="id" dataType="_number" fieldWidth="5"/>
+            	<field name="personId" dataType="_text" fieldWidth="10"/>
+            	<field name="comments" dataType="_text"	fieldWidth="300"/>
+            	<field name="tokens" dataType="_text" fieldWidth="300"/>
+            </fields>
+        </record>
+
+    * Create service jmsProducer.xml and add queueName defined while setting up JMS on server and recordName into it.
+    
+        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+        <service
+        	xmlns="http://www.simplity.org/schema"
+        	name="jmsProducer"
+        	dbAccessType="none"
+        	jmsUsage="notManaged">
+        	<inputData>
+        		<inputRecords>
+        			<inputRecord recordName="comments" />
+        		</inputRecords>
+        	</inputData>
+        	<actions>
+        		<jmsProducer>
+        			<requestQueue
+        				queueName="jms/Queue01"
+        				recordName="comments" />
+        		</jmsProducer>
+        	</actions>
+        </service>
+
+    * Create datasheet in service jmsConsumer.xml and add content into it.
+    
+        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+        <service
+        	xmlns="http://www.simplity.org/schema"
+        	name="jmsConsumer"
+        	dbAccessType="none"
+        	jmsUsage="notManaged">
+        	<actions>
+        		<createSheet
+        			sheetName="commentSheet"
+        			recordName="comments" />
+        		<jmsConsumer
+        			waitForMessage="false"
+        			consumeAll="true">
+        			<requestQueue
+        				queueName="jms/Queue01"
+        				recordName="comments"
+        				extractAll="true" />
+        			<actions>
+        				<addRow sheetName="commentSheet" />
+        				<log names="commentSheet" />
+        			</actions>
+        		</jmsConsumer>
+        	</actions>
+        	<outputData dataSheets="commentSheet">
+        	</outputData>
+        </service>  
+    
+    
 == Utilities ==
 
     * XML Template proposals
