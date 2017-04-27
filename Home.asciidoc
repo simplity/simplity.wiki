@@ -1,4 +1,11 @@
-**Steps to create Simple Application**
+- <<Steps to Create Simple Application>>
+- <<DB Related Transactions>>
+- <<Mail Related Transactions>>
+- <<Utilities>>
+- <<Creating Simplity application using archetype>>
+
+
+== Steps to Create Simple Application ==
 
 1. Install the simplity kernel: Clone the repo https://github.com/simplity/simplity and then run mvn install within the cloned git folder to install the simplity kernel in your local repo. 
 2. Creating Project
@@ -124,7 +131,7 @@
 	
     NOTE: inputField names should be the key names of JSON data which is sent from client.Now run the application and observe the output in browser console.
 
-**DB Related Transactions:**
+== DB Related Transactions ==
 
     * DB Configuration
         ** Configure DB details in application.xml as follows
@@ -181,7 +188,7 @@
 
     NOTE: Please refer to SimplityManual.docx at https://github.com/simplity/simplity/tree/master/documents for more attributes of all the simplity xml tags.
 
-**Mail Related Transactions:**
+== Mail Related Transactions ==
 
     * Mail Configuration
         ** Configure Mail details in application.xml as follows
@@ -251,7 +258,7 @@
 		</sendMail>
 
 
-**Utilities:**
+== Utilities ==
 
     * XML Template proposals
         ** Copy schema folder of Simplity to WEB-INF folder.
@@ -260,7 +267,7 @@
 
         windows -> preference -> xml -> xml-catalog -> user specified entries
 
-**Creating Simplity application using archetype:**
+== Creating Simplity application using archetype ==
 
     * Install the simplity archetype-partial at https://github.com/simplity/simplity in your local repo.
     * Create a sample maven web application in eclipse.
