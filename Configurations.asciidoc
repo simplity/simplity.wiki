@@ -33,15 +33,15 @@
 * <<ReadChildren Action>>
 * <<BatchProcessor Action>>
 ** <<BatchRowProcessor>>
-. <<ActionBeforeChildren>>
-. <<ActionAfterChildren>>
-. <<ChildProcessors>>
-. <<Aggregators>>
-.. <<Aggregator>>
-. <<InputFile>>
-. <<InputQueue>>
-. <<OutputFile>>
-. <<OutputQueue>>
+*** <<ActionBeforeChildren>>
+*** <<ActionAfterChildren>>
+*** <<ChildProcessors>>
+*** <<Aggregators>>
+**** <<Aggregator>>
+*** <<InputFile>>
+*** <<InputQueue>>
+*** <<OutputFile>>
+*** <<OutputQueue>>
 - <<Business Logic>>
 * <<LogicAction>>
 * <<ComplexLogicAction>>
