@@ -589,6 +589,7 @@ Action that reads rows from one or more child records based on value of a parent
 |parentKeyFieldName|yes|Name of field in the service context that has the value for parent key.
 |=======
 
+
 === BatchProcessor Action ===
 
 The action allows the rows/items of file/DB Query/Messages to be processed as batch.
@@ -605,6 +606,7 @@ The action allows the rows/items of file/DB Query/Messages to be processed as ba
  |setActualFileNameTo|no|If this processor is designed to work in more than one file, some logic may need to get the actual file name being processed. This is the field name to which the actual driver file being processed is set to in service 
  context.
 |=======
+
 
 === BatchRowProcessor ===
 
@@ -627,6 +629,7 @@ Action to be executed for this row, before processing any child row. If there ar
 |actions|no|actions that make up the body of this ActionBeforeChildren.
 |=======
 
+
 ==== ActionAfterChildren ==== 
 Action to be executed for this row, after processing any child rows. If there are more than one row use block 
  action to group them.
@@ -635,11 +638,14 @@ Action to be executed for this row, after processing any child rows. If there ar
 |actions|no|actions that make up the body of this ActionBeforeChildren.
 |=======
 
+
 ==== ChildProcessors ====
 One or more file processors associated with this. Like lines for a header.
 
+
 ==== Aggregators ==== 
 Action to be executed for creating aggregated fields group by keys.
+
 
 ===== Aggregator ===== 
 |=======
@@ -666,6 +672,7 @@ Specify details of input file.
  $fieldName to get it as a field.
 |=======
 
+
 ==== InputQueue ==== 
 |=======
 |Attribute name|Required?|Description
@@ -677,6 +684,7 @@ Specify details of input file.
 |messageFormatter|no|custom java class that creates the message from service context. This class should implement MessageFormatter interface.
 |messageType|no|In case this attribute is used for the queue and being used by your application.
 |=======
+
 
 ==== OutputFile ==== 
 Specify details of output file, if any.
@@ -692,6 +700,7 @@ Specify details of output file, if any.
  $fieldName to get it as a field
 |=======
 
+
 ==== OutputQueue ==== 
 |=======
 |Attribute name|Required?|Description
@@ -704,6 +713,7 @@ Specify details of output file, if any.
 |messageType|no|In case this attribute is used for the queue and being used by your application.
 |=======
 
+
 === flatFile ===
 |=======
 |Attribute name|Required?|Description
@@ -713,12 +723,14 @@ Specify details of output file, if any.
 |=======
 **NOTE:** No. of rows in the primary input file and associated files should be same.
 
+
 == Business Logic == 
 We recommend that the business logic be implemented using java code. A typical business logic should not be dependent on the actual rdbms operations, but should be based on data structure (that may well mimic tables in the rdbms). Such an approach separates database i/o operations from logic. A good business logic expects certain inputs in the service context. It carries out its logic and may
 * Raise error/warning/info messages
 * Calculate new data elements/rows that have to be saved back to the data base. This data is once again saved in the service context. (Actual rdbs operation would be carried out by subsequent actions)
 A java class that implements business logic should implement org.simplity.tp.LogicInterface. 
 While we recommend that the java class dealing with business logic should not do db i/o, there may be complex situations where the logic may have to be mixed with db i/o. For such cases, Simplity provides an interface named org.simplty.ComplexLogicInterface in which the code can access the current db connection using DbDriver.
+
 
 === LogicAction === 
 
