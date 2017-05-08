@@ -146,6 +146,9 @@ You can get started with Simplity in various ways.
 
         windows -> preference -> xml -> xml-catalog -> user specified entries
 
+   * Record generation for table
+       ** For any DB related transactions simplity requires a *record* which is a subset of table in DB. Please refer https://github.com/simplity/simplity/tree/master/utils/template to generate records for database tables.
+
 == Creating Simplity application using archetype ==
 
     * Install the simplity archetype-partial at https://github.com/simplity/simplity/tree/master/utils in your local repo.

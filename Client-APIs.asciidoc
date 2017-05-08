@@ -1,0 +1,29 @@
+* <<login>>
+* <<logout>>
+* <<getResponse>>
+
+== login ==
+
+=== login(userId, password, successCallbackFn, errorCallbackfn); ===
+
+* Use login function to login to Simplity application. Its use depends on the way you have set up your server deployment. Simplity recommends that the authentication process be outside of the application. However, this API is provided if your application has to manage its own login. This API makes a call to your server application’s designated login service.
+
+== logout ==
+
+=== logout(); ===
+
+* It is a good practice to issue logout() either when the user chooses to do so, or when the browser window is closed. This helps the server optimize its resource better. Designated logout service on your server app is invoked with this call.
+
+== getResponse ==
+
+=== getResponse(serviceName, jsonText, successFuntion, errorFunction); ===
+
+* This is the main API that is used for invoking services on the server. This uses the URL *a._s* which is mapped to the common servlet (default is org.simplity.http.Serve). 
+
+** *serviceName* is the fully qualified service name like inv.getStokcDetails, or a valid record-based auto-service like filter_cust.customer. 
+
+** *jsonText* is the data you want to send as input for this service. Probably the easiest way is to actually have the javascript object and use JSON.stringify(object) method. Standard object has fields as primitive attributes, and sheets as array attributes. {"a1":"v1", "a2":20, "s1":[{"aa1":"vv1"'¦},{'¦.}'¦], "s2":['¦..]'¦..} You may use null or empty string if the service expects no data. 
+
+** *successFunction* is your call back function. This function is invoked when server responds back a success. An Object instance representing the json returned by server is passed to this function as a parameter. Response typically contains fields (as attribute-value) and data sheets (as sheetName-array). It also has a special sheet named _messages that may have non-error messages like info, success or warning. setDataToPage(data, doc) is used as default success function. This function pushes data to your HTML DOM based on simple naming convention. (like a grossly simplified version of angular) This function is described later. 
+
+** *errorFunction* is your call back function when there is an error, either while calling the server, or when the server returns. It is called back with an array of error objects. You may use Simplity.showMessages as a default call-back.
