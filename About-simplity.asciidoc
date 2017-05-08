@@ -1,10 +1,6 @@
 ____
 *Simplity is a ridiculously simple set of APIs/framework for typical transaction processing systems.*
 ____
-----
-Simplity is a ridiculously simple set of APIs/framework for typical transaction processing systems.
-----
-
 
 === So, why Simplity?
 
