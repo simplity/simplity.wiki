@@ -10,11 +10,10 @@ ____
 == Components of Simplity
 
 === 1. Service 
-====
-Component which helps in Transaction Processing,here server is viewed as a logical entity that can respond to all the published services.A service is uniquely identified by clients with its published name. We recommend a qualified name of the form module.serviceName. For large projects you may go in for module.subModule.serviceName etc.
-====
 
-* **__Actions__** 
+Component which helps in Transaction Processing,here server is viewed as a logical entity that can respond to all the published services.A service is uniquely identified by clients with its published name. We recommend a qualified name of the form module.serviceName. For large projects you may go in for module.subModule.serviceName etc.
+
+==== **__Actions__** 
 
 Actions implement the logic/design of your service.Each action does a part of the over-all work. As far as possible, actions are to be designed independent of other actions in the service, just as a service is designed independent of other services in an application.Simplity has been extensively used to deliver services that are part of transaction processing system. We have designed several actions that are well suited to carry out part of such transactions.
 
@@ -43,21 +42,21 @@ Actions implement the logic/design of your service.Each action does a part of th
     *   **Upload :** __Upload a file from temp storage to permanent storage and change the file key/token.__
     
 === 2. Application 
-====
+
 Helps in configuring the application.
-====
 
 === 3. DataTypes 
-====
-A data type component defines the restrictions on the values a field can have. Its primary purpose is to validate values that are received from the client. Data types are organized into one or more files inside /dt/ folder. Data type names are to be unique across all files for a project
-====
+
+A data type component defines the restrictions on the values a field can have. Its primary purpose is to validate values that are received from the client. Data types are organized into one or more files inside /dt/ folder. Data type names are to be unique across all files for a project.
+
 
 === 4. Record 
-====
+
 Table, entity and data-structure are the other possible names for this component. Essentially we define a group of fields into a record and use it for different purposes. A record helps us in implementing one of the golden rules of design : DRY (Do not Repeat Yourself) Once a record is defined, we can use to represent a database table/view, or a data structure for a parameter for a stored procedure, or set of fields that are expected as input from client etc.
-====
 
 === 5. SQL 
-====
+
 SQL is the language that is used to direct the rdbms to manipulate retrieve data, manipulate data, or change database structure itself. This component allows you to design a dynamic sql to e executed at run time, based on run-time values.
-====
+
+
+*_Simplity is based on the concepts used in**https://github.com/ExilantTechnologies/ExilityCore-5.0.0[Exility]**. It is re-designed based on the current best practices in the industry, and a complete re-write._*
