@@ -5,3 +5,4 @@
 **Getting started**
 * [[Getting started]]
 * [[Transactions]]
+* [[Client APIs]]
