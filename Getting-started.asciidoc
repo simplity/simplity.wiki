@@ -27,7 +27,8 @@ You can get started with Simplity in various ways.
 
 * Plain Java:
 
-    Download the latest binary package from https://github.com/simplity/simplity/tree/master/jars and extract the archive.
+    Download the latest binary package from 
+    https://github.com/simplity/simplity/tree/master/jars and extract the archive.
 
 === 2. Creating Project
     * Create a new "Maven Project" in eclipse. 
@@ -157,7 +158,7 @@ You can get started with Simplity in various ways.
       
          Or
 
-            *** JNDI details
+            ** JNDI details
 
         dbVendor="h2"
         dataSourceName="java:comp/env/jdbc/nomination"
