@@ -1,3 +1,4 @@
+:img: wiki
 Welcome to the simplity wiki! You can find topics in the sidebar on the right.
 
 [[quick-navigation]]
