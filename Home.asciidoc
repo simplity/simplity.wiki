@@ -34,24 +34,3 @@ Simplity is a ridiculously simple set of APIs/framework for typical transaction 
 * Simplity promises future-proofing the application from technology disruptions, and prescribes an approach to encapsulate repeated code/design patterns that can be applied/reused faster.
 
 * The backing code is assured on code quality, secured coding practices, optimized for performance and verified.
-
-
-[[simplity-1.2-SNAPSHOT]]
-== Simplity 1.2
-
-lettuce is available in two major versions. The 3.x stream and the 4.x stream. Both streams are maintained. The 4.x stream introduced breaking changes, as a user of 3.x you might be interested in the link:Migration-from-3.x-to-4.x[Migration guide from 3.x to 4.x].
-
-Following rules should give a guidance for the stream in which a particular change is done:
-
-*Changes affecting both streams*
-
-* New Redis commands (such as `HSTRLEN`)
-* Bugfixes
-
-*Changes in the 4.x stream only*
-
-* New Redis paradigms
-* Enriching the API (such as multi-key command execution in the Cluster API)
-* Technical improvements to the client (such as the link:Reactive-API-(4.0)[Reactive API])
-
-The 3.x stream will be maintained until the end of 2016.
