@@ -1,0 +1,88 @@
+ifndef::version[]
+:version: 1.2
+endif::[]
+Releases of simplity are available in the Maven Central repository.
+
+**Simplity simplity:**
+
+*Stable*
+
+[source,xml,subs="verbatim,quotes,attributes"]
+----
+<dependency>
+  <groupId>org.simplity</groupId>
+  <artifactId>simplity</artifactId>
+  <version>{version}</version>
+</dependency>
+----
+
+**Simplity kernel:**
+
+*Stable*
+
+[source,xml,subs="verbatim,quotes,attributes"]
+----
+<dependency>
+  <groupId>org.simplity</groupId>
+  <artifactId>kernel</artifactId>
+  <version>{version}</version>
+</dependency>
+----
+
+*Pre-release*
+
+_1.x branch_
+
+[source,xml]
+----
+<dependency>
+  <groupId>org.simplity</groupId>
+  <artifactId>kernel</artifactId>
+  <version>1.2-SNAPSHOT</version>
+</dependency>
+----
+
+You can download the versions alternatively direct using following links:
+
+* http://central.maven.org/maven2/org/simplity/kernel/1.2/kernel-1.2.jar[Version 1.2]
+
+
+**Simplity js:**
+
+*Stable*
+
+[source,xml,subs="verbatim,quotes,attributes"]
+----
+<dependency>
+  <groupId>org.simplity</groupId>
+  <artifactId>js</artifactId>
+  <version>{version}</version>
+</dependency>
+----
+
+*Pre-release*
+
+_1.x branch_
+
+[source,xml]
+----
+<dependency>
+  <groupId>org.simplity</groupId>
+  <artifactId>js</artifactId>
+  <version>1.2-SNAPSHOT</version>
+</dependency>
+----
+
+You can download the versions alternatively direct using following links:
+
+* http://central.maven.org/maven2/org/simplity/js/1.2/js-1.2.jar[Version 1.2]
+
+
+
+[[snapshots]]
+== Snapshots
+
+Every successful build is deployed as a snapshot to the Sonatype OSS Repository.
+
+* Maven Repository URL: https://oss.sonatype.org/content/repositories/snapshots/
+* Browse: https://oss.sonatype.org/content/repositories/snapshots/biz/paluch/redis/lettuce/
