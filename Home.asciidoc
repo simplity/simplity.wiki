@@ -11,7 +11,7 @@
 |link:About-Simplity[About Simplity]
 |link:Getting-started[Getting-started]
 |link:Download[Download]
-|link:Technical-Documentation[Technical Documentation]
+|link:Technical-Documentation[Services]
 
 |Introducing simplity - why it's built and what it does 
 |How to contribute 
